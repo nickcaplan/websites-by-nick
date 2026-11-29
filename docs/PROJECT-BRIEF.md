@@ -55,7 +55,7 @@ Every page has the same navigation, visible at all screen sizes, and the same fo
 
 - Static site: plain HTML, shared CSS and vanilla JavaScript. No build step and no runtime dependencies unless Nick decides otherwise.
 - Hosted on GitHub Pages, deployed from `main`. Netlify is used only for pull request previews.
-- `main` is protected. Changes go through a pull request with passing checks (unit tests and browser tests on Chromium, Firefox, WebKit and mobile Chrome) and a verified preview.
+- `main` is protected. Changes go through a pull request with passing checks (unit tests and browser tests on Chromium, Firefox, WebKit and mobile Chrome) and, when Nick has asked for a preview, a verified preview.
 
 ## Out of scope
 
