@@ -25,7 +25,7 @@ npm run test:e2e       # browser checks: npx playwright test
 
 1. Work happens on a branch and a pull request. Every push and PR runs `.github/workflows/test.yml`: the unit checks plus the full Playwright matrix (Chromium, Firefox, WebKit, mobile Chrome) in the official Playwright container. All checks must be green before a change is presented as ready.
    `.github/workflows/android-chrome.yml` is a proof of concept that boots an Android emulator and runs checks in real Chrome for Android (`tests/android/`). It only runs when its own files change, so it adds no time to ordinary pull requests.
-2. PR previews are opt in to save build minutes: add the `preview` label to the PR, then push (an empty commit is enough) and Netlify builds a deploy preview. Without the label no preview builds. Verify the change on the preview - real pages, phone and desktop widths - before calling it ready.
+2. PR previews are opt in, and only when Nick asks for one. No preview label or preview link unless Nick asks for one. The `Preview gate` check fails a PR that carries a `preview`, `netlify`, `cloudflare` or `render-preview` label, or a preview link in its description, unless the `preview-asked-by-nick` label is also on it. Add that label only on Nick's word. Never treat a preview as a default step for every PR. When he has asked: add the `preview` label, then push (an empty commit is enough) and Netlify builds a deploy preview, and verify the change on it - real pages, phone and desktop widths - before calling it ready. Without the label no preview builds.
 3. Only `main` deploys the live site (`.github/workflows/pages.yml` -> GitHub Pages). After any merge to `main`, check the live site once to confirm the deploy landed as intended.
 
 ## Documentation
