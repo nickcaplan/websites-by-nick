@@ -234,8 +234,17 @@
 @media(max-width:900px){.work .project{padding:6px 6px 20px}.work .project-title{padding-inline:12px}}
 </style>
 <style>
-/* Crop the screenshot's own cream gutters, not the card or its label. */
-.work .project-foa .cmp-stage-foa{width:112.280702%;margin-left:-6.140351%}
+/* The newsletter has already been cropped to the public page content. */
+.work .project-foa .cmp-stage-foa{aspect-ratio:1280 / 797}
+.work .project-portal .portal-art{display:grid;gap:12px;padding:clamp(12px,3.2vw,34px);background:#122f2b;color:#f4f3e8}
+.work .project-portal .portal-art-title{font:450 clamp(22px,4vw,44px)/1.10 var(--serif);margin:0;overflow-wrap:anywhere}
+.work .project-portal .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+.work .project-portal .portal-panel{padding:clamp(10px,2vw,19px);border-radius:7px;background:#24443c;border:1px solid #ffffff38;min-width:0;overflow-wrap:anywhere}
+.work .project-portal .portal-panel strong,.work .project-portal .portal-panel span{display:block}
+.work .project-portal .portal-panel strong{font-weight:650;margin-bottom:4px}
+.work .project-portal .portal-panel span{color:#d9e8df}
+.work .project-portal .portal-description{padding-inline:18px;max-width:48ch;color:inherit}
+@media(max-width:900px){.work .project-portal .portal-description{padding-inline:12px}}
 </style>
 <style>
 /* Trim unused screenshot canvas, keeping the actual page fragments intact. */
@@ -355,9 +364,9 @@
           href="https://www.thefriendsofashley.org/"
           ><div class="project-image">
             <div class="cmp-stage cmp-stage-foa">
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-fireworks-desk-1280w-c1.webp" width="1280" height="141" alt="Friends of Ashley Fireworks on the Field page" style="--l:0.00%;--t:0.00%;--w:100.00%;--h:19.78%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-fireworks-desk-1280w-c2.webp" width="756" height="572" alt="" style="--l:5.47%;--t:19.78%;--w:59.06%;--h:80.22%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-fireworks-desk-1280w-c3.webp" width="384" height="572" alt="" style="--l:64.53%;--t:19.78%;--w:30.00%;--h:80.22%" />
+              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c1.webp" width="1280" height="147" alt="The Friends of Ashley newsletter, with the Christmas Round-up pinned beside the issue archive" style="--l:0%;--t:0.000000%;--w:100%;--h:18.444166%" />
+              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c2.webp" width="1280" height="193" alt="" style="--l:0%;--t:18.444166%;--w:100%;--h:24.215809%" />
+              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c3.webp" width="1280" height="457" alt="" style="--l:0%;--t:42.659975%;--w:100%;--h:57.340025%" />
             </div>
           </div>
           <div class="project-title">
@@ -391,6 +400,18 @@
           </div>
         </a
         >
+        <article class="project project-portal" aria-labelledby="music-portal-title">
+          <div class="project-image portal-art" aria-hidden="true">
+            <p class="portal-art-title">One place for the school day</p>
+            <div class="portal-grid">
+              <div class="portal-panel"><strong>Teaching</strong><span>Lesson registers and notes</span></div>
+              <div class="portal-panel"><strong>Families</strong><span>Lesson information and absences</span></div>
+              <div class="portal-panel"><strong>Office</strong><span>Attendance and finance workflows</span></div>
+            </div>
+          </div>
+          <div class="project-title"><div><p>PROTOTYPE &middot; SCHOOL OPERATIONS</p><h3 id="music-portal-title">Music school portal</h3></div></div>
+          <p class="portal-description">A working prototype for lesson registers, messages, and family and office tasks. Built with fictional records and not connected to school systems.</p>
+        </article>
       </section>
       <div class="work-contact">
         <a class="cta" href="/contact/">Let's make yours <span class="link-action-icon" aria-hidden="true">→</span></a>
