@@ -655,7 +655,7 @@ h2 em {
   margin-bottom: clamp(60px, 16vh, 160px);
   will-change: transform;
 }
-.project:last-of-type {
+.project:last-child {
   margin-bottom: 40px;
 }
 /* The scroll deck dims the covered card towards the paper with an opaque
@@ -1459,7 +1459,7 @@ h2 { overflow-wrap: anywhere; }
 /* Keep the phone contact invitation close to the work it follows. */
 @media (max-width: 600px) {
   .work { padding-bottom: 32px; }
-  .work .project:last-of-type { margin-bottom: 0; }
+  .work .project:last-child { margin-bottom: 0; }
   .work-contact { padding-bottom: 24px; }
   .work-contact .cta { margin-top: 0; }
   .work-contact + .about { padding-top: 32px; }
