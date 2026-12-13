@@ -217,7 +217,7 @@
 </style><style>
 /* Keep the final work invitation attached to its card and the studio section. */
 .work{padding-bottom:24px}
-.work .project:last-of-type{margin-bottom:0}
+.work > .project:last-child{margin-bottom:0}
 .work-contact{padding-bottom:28px}
 .work-contact .cta{margin-top:0}
 .work-contact + .about{padding-top:40px}
@@ -234,8 +234,11 @@
 @media(max-width:900px){.work .project{padding:6px 6px 20px}.work .project-title{padding-inline:12px}}
 </style>
 <style>
-/* Crop the screenshot's own cream gutters, not the card or its label. */
-.work .project-foa .cmp-stage-foa{width:112.280702%;margin-left:-6.140351%}
+/* The newsletter has already been cropped to the public page content. */
+.work .project-foa .cmp-stage-foa{aspect-ratio:1280 / 797}
+.work .project-portal .project-title{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+.work .project-portal .portal-description{padding-inline:18px;max-width:48ch;color:inherit}
+@media(max-width:900px){.work .project-portal .portal-description{padding-inline:12px}}
 </style>
 <style>
 /* Trim unused screenshot canvas, keeping the actual page fragments intact. */
@@ -355,9 +358,9 @@
           href="https://www.thefriendsofashley.org/"
           ><div class="project-image">
             <div class="cmp-stage cmp-stage-foa">
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-fireworks-desk-1280w-c1.webp" width="1280" height="141" alt="Friends of Ashley Fireworks on the Field page" style="--l:0.00%;--t:0.00%;--w:100.00%;--h:19.78%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-fireworks-desk-1280w-c2.webp" width="756" height="572" alt="" style="--l:5.47%;--t:19.78%;--w:59.06%;--h:80.22%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-fireworks-desk-1280w-c3.webp" width="384" height="572" alt="" style="--l:64.53%;--t:19.78%;--w:30.00%;--h:80.22%" />
+              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c1.webp" width="1280" height="147" alt="The Friends of Ashley newsletter, with the Christmas Round-up pinned beside the issue archive" style="--l:0%;--t:0.000000%;--w:100%;--h:18.444166%" />
+              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c2.webp" width="1280" height="193" alt="" style="--l:0%;--t:18.444166%;--w:100%;--h:24.215809%" />
+              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c3.webp" width="1280" height="457" alt="" style="--l:0%;--t:42.659975%;--w:100%;--h:57.340025%" />
             </div>
           </div>
           <div class="project-title">
@@ -391,6 +394,14 @@
           </div>
         </a
         >
+        <a class="project project-portal" href="https://nickcaplan.github.io/colourstrings-portal-guide/" aria-labelledby="music-portal-title music-portal-guide">
+          <div class="project-image">
+            <img src="/assets/images/work/music-school-register-dark.webp" width="1090" height="631" alt="Music School Portal register with lesson dates, attendance and per-lesson actions" loading="lazy" decoding="async" />
+          </div>
+          <div class="project-title"><div><p>ADMINISTRATION SYSTEM &middot; SCHOOL OPERATIONS</p><h3 id="music-portal-title">Music School Portal</h3></div><span aria-hidden="true">↗</span></div>
+          <span id="music-portal-guide" class="sr-only">user guide</span>
+          <p class="portal-description">A music school administration system for lesson registers, messages, and family and office tasks.</p>
+        </a>
       </section>
       <div class="work-contact">
         <a class="cta" href="/contact/">Let's make yours <span class="link-action-icon" aria-hidden="true">→</span></a>
