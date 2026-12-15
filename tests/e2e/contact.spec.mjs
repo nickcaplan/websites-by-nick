@@ -197,3 +197,26 @@ test('contact form keeps a readable separation below the intro', async ({ page }
  const gap=await page.evaluate(()=>document.querySelector('.contact-form').getBoundingClientRect().top-document.querySelector('main .lede').getBoundingClientRect().bottom);
  expect(gap).toBeGreaterThanOrEqual(32);expect(gap).toBeLessThanOrEqual(64);
 });
+
+
+test('contact form wrapper aligns with hero on desktop and phone', async ({ page }) => {
+  for (const width of [1280, 1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/contact/');
+    await page.evaluate(() => document.fonts.ready);
+    const layout = await page.evaluate(() => {
+      const rect = selector => {
+        const { x, width, right } = document.querySelector(selector).getBoundingClientRect();
+        return { x, width, right };
+      };
+      return { hero: rect('.page-hero'), content: rect('.content'), form: rect('.contact-form'), pageWidth: document.documentElement.scrollWidth };
+    });
+    expect(layout.content.x).toBeCloseTo(layout.hero.x, 1);
+    expect(layout.content.width).toBeCloseTo(layout.hero.width, 1);
+    expect(layout.form.x).toBeCloseTo(layout.hero.x, 1);
+    expect(layout.form.width).toBeLessThanOrEqual(layout.content.width);
+    expect(layout.pageWidth).toBeLessThanOrEqual(width);
+    if (width > 600) expect(layout.form.width).toBe(700);
+    if (width === 390) expect(layout.content.width).toBe(350);
+  }
+});
