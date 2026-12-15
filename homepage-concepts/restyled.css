@@ -4,6 +4,9 @@ body.dark { --surface: #29362e; --surface-strong: #344038; --line: #f2ede155; --
 .restyled-page .page-hero { max-width: 900px; margin-bottom: 48px; }
 .restyled-page h1 { width: auto; }
 .restyled-page .content { padding: 0; }
+/* Keep the Contact form wrapper aligned with the desktop hero, while the form
+   itself remains narrower. On phones both wrappers still fill the same column. */
+.restyled-page .content:has(> .contact-form) { max-width: 900px; }
 .restyled-page .section-kicker { font: 650 13px/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
 .restyled-page .principles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 28px 40px; }
 .restyled-page .principle { border-top: 1px solid var(--line); padding-top: 20px; }
