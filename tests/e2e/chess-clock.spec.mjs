@@ -623,6 +623,32 @@ test('bar keeps every label inside its button at 320px and 390px with 200% text'
   }
 });
 
+test('setup Move counter choices stay equal and in place when selected at standard and 200% text', async ({ page, baseURL }) => {
+  const on = page.locator('#setup-moves-chips [data-moves-pick="on"]');
+  const off = page.locator('#setup-moves-chips [data-moves-pick="off"]');
+  for (const width of [320, 390, 1280]) {
+    for (const scale of [1, 2]) {
+      await page.setViewportSize({ width, height: 844 });
+      await fresh(page, baseURL);
+      await page.evaluate((scale) => { document.documentElement.style.fontSize = `${scale * 100}%`; }, scale);
+      await page.locator('#more-options summary').click();
+      const boxes = () => page.locator('#setup-moves-chips .chip').evaluateAll((chips) => chips.map((chip) => {
+        const { x, y, width, height, right } = chip.getBoundingClientRect();
+        return { x, y: y + window.scrollY, width, height, right };
+      }));
+      const before = await boxes();
+      expect(before[0].width, `${width}px at ${scale * 100}%`).toBeCloseTo(before[1].width, 1);
+      expect(before[0].height).toBe(before[1].height);
+      expect(before[0].y).toBe(before[1].y);
+      expect(before[1].right).toBeLessThanOrEqual(width);
+      await expect(off).toHaveAttribute('aria-pressed', 'true');
+      await on.click();
+      await expect(on).toHaveAttribute('aria-pressed', 'true');
+      expect(await boxes()).toEqual(before);
+    }
+  }
+});
+
 test('sheet rows share one aligned, equal-width control column at 320px, 390px and 200% text', async ({ page, baseURL }) => {
   for (const w of [320, 390]) {
     for (const zoom of [1, 2]) {
