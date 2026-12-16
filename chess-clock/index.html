@@ -137,6 +137,9 @@
     display: inline-flex; align-items: center; gap: 8px;
   }
   .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  /* Equal intrinsic tracks keep the Sound chips compact at larger text sizes. */
+  #setup-sound-chips { display: inline-grid; grid-template-columns: repeat(2, 1fr); }
+  #setup-sound-chips .chip { justify-content: center; }
   /* Swatch-only colour chips: no text name, the colour itself is the label. */
   .chip-swatch { width: 52px; min-width: 52px; padding: 0; justify-content: center; }
   .chip-swatch .swatch { width: 24px; height: 24px; }

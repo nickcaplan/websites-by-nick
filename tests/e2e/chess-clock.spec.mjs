@@ -669,6 +669,34 @@ test('sheet rows share one aligned, equal-width control column at 320px, 390px a
   }
 });
 
+test('setup Sound choices stay equal and in place when selected at standard and 200% text', async ({ page, baseURL }) => {
+  const on = page.locator('#setup-sound-chips [data-sound-pick="on"]');
+  const off = page.locator('#setup-sound-chips [data-sound-pick="off"]');
+  for (const width of [320, 390, 1280]) {
+    for (const scale of [1, 2]) {
+      await page.setViewportSize({ width, height: 844 });
+      await fresh(page, baseURL);
+      await page.evaluate((scale) => {
+        document.documentElement.style.fontSize = `${100 * scale}%`;
+      }, scale);
+      await page.locator('#more-options summary').click();
+      const boxes = () => page.locator('#setup-sound-chips .chip').evaluateAll((chips) => chips.map((chip) => {
+        const { x, y, width, height, right } = chip.getBoundingClientRect();
+        return { x, y: y + window.scrollY, width, height, right };
+      }));
+      const before = await boxes();
+      expect(before[0].width, `${width}px at ${scale * 100}%`).toBeCloseTo(before[1].width, 1);
+      expect(before[0].height).toBe(before[1].height);
+      expect(before[0].y).toBe(before[1].y);
+      expect(before[1].right).toBeLessThanOrEqual(width);
+      await expect(on).toHaveAttribute('aria-pressed', 'true');
+      await off.click();
+      await expect(off).toHaveAttribute('aria-pressed', 'true');
+      expect(await boxes()).toEqual(before);
+    }
+  }
+});
+
 test('sound cues emit a real non-silent signal, and silence when sound is off', async ({ page, baseURL, browserName }) => {
   test.skip(browserName === 'firefox', 'no audio backend in headless CI Firefox');
   await page.addInitScript(() => {
