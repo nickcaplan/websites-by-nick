@@ -205,7 +205,7 @@
  .entrance{max-width:1040px;padding-left:50px;padding-right:50px}
  .hero-copy #hero-title{width:750px;max-width:calc(100% - 80px)}
  .hero-copy .pf-nav{left:max(40px,calc(50% - 375px))}
- .hero-copy #hero-title .line{font-size:min(1em,9.3cqw)!important;letter-spacing:-.025em;word-spacing:.1em;font-optical-sizing:auto;font-variation-settings:"opsz" 70;font-kerning:normal}
+ .hero-copy #hero-title .line{font-size:var(--wide-hero-type)!important;letter-spacing:-.025em;word-spacing:.1em;font-optical-sizing:auto;font-variation-settings:"opsz" 70;font-kerning:normal}
  h2{letter-spacing:-.025em}h3{letter-spacing:-.015em}
  .work,.work-contact{max-width:1040px;padding-left:50px;padding-right:50px}
  .about,footer{padding-left:max(50px,calc((100% - 940px)/2));padding-right:max(50px,calc((100% - 940px)/2))}
@@ -213,6 +213,24 @@
  .section-intro{gap:15px 40px}
  .studio{grid-template-columns:minmax(0,1fr);row-gap:16px}
  footer>h2{font-size:70px;max-width:940px}
+}
+</style><style>
+/* Let enlarged text wrap in the space beside the bulb instead of clipping.
+   The final word can use the frame below the artwork. */
+#hero-title{--wide-hero-type:min(1em,9.3cqw);--bulb-width:66px;--bulb-height:74px;--bulb-right:38px;--bulb-top:-26px}
+#hero-title .desktop-bulb{width:var(--bulb-width);height:var(--bulb-height);right:var(--bulb-right);top:var(--bulb-top)}
+#hero-title .line{width:auto;white-space:normal}
+#hero-title .line:first-child{width:calc(100% - var(--bulb-width) - var(--bulb-right) - 3px)}
+#hero-title .last em{max-inline-size:100%}
+@media(max-width:600px){#hero-title{--bulb-right:34px}}
+@media(max-width:360px){#hero-title{--bulb-right:26px}}
+@media(min-width:761px){#hero-title{--bulb-width:68px;--bulb-height:84px;--bulb-right:12px;--bulb-top:-10px}}
+@media(min-width:901px){#hero-title{--bulb-width:140px;--bulb-height:150px;--bulb-right:35px;--bulb-top:-12px}}
+@media(min-width:1101px){
+ #hero-title{--bulb-width:175px;--bulb-height:196px;--bulb-top:0px}
+ /* Give enlarged words a little more room next to the wide artwork. */
+ #hero-title .desktop-bulb,#hero-title .line:first-child{--bulb-right:clamp(42px,calc(182px - 1em),68px)}
+ #hero-title .desktop-bulb{font-size:var(--wide-hero-type)}
 }
 </style><style>
 /* Keep the final work invitation attached to its card and the studio section. */
@@ -573,7 +591,9 @@ function sizeBrowserFrame(){
 function drawWire(){sizeBrowserFrame();const hb=h.getBoundingClientRect(),bb=bulb.getBoundingClientRect();const x=bb.left-hb.left+bb.width/2,y=bb.top-hb.top+205*bb.height/245,top=bb.top-hb.top+42*bb.height/245,right=hb.width-(innerWidth<=760?32:26),wireShift=innerWidth<=760?20:0;let d='',box='';
  d=`M${x} ${top}V${-56+wireShift} M${x+12} ${-60+wireShift} H${right-30} Q${right+12} ${-60+wireShift} ${right+12} ${-20+wireShift} C${right+12} ${y-26} ${right} ${y-26} ${right} ${y-8}`;box=`<rect x='${x-12}' y='${-64+wireShift}' width='24' height='8' rx='3'/>`
  let wire=h.querySelector('.connected-wire');if(!wire){h.insertAdjacentHTML('beforeend',`<svg class="connected-wire" aria-hidden="true"><path/>${box}<g class="wire-handle"><path/><circle r="6"/></g></svg>`);wire=h.querySelector('.connected-wire')}wire.querySelector(':scope > path').setAttribute('d',d);wire.style.setProperty('--wire-length',wire.querySelector(':scope > path').getTotalLength());const fixture=wire.querySelector(':scope > rect');if(fixture){fixture.setAttribute('x',x-12);fixture.setAttribute('y',-64+wireShift)}wire.querySelector('.wire-handle path').setAttribute('d',`M${right} ${y-8}v14`);wire.querySelector('.wire-handle circle').setAttribute('cx',right);wire.querySelector('.wire-handle circle').setAttribute('cy',y+12);wire.querySelector('.wire-handle circle').setAttribute('transform',`rotate(-90 ${right} ${y+12})`)
-}drawWire();addEventListener('resize',drawWire);})();</script><script>
+}drawWire();addEventListener('resize',drawWire);
+// Text-only zoom can resize the headline without resizing the viewport.
+new ResizeObserver(drawWire).observe(h);})();</script><script>
 (()=>{
  const h=document.querySelector('#hero-title'),e=h.querySelector('.last em'),m=matchMedia('(prefers-reduced-motion:reduce)');
  const words=['enjoy.','remember.'],cta=document.querySelector('.hero-bottom .cta');let i=0,pending=null,ready=false,pulls=[],cycle=0,ctaPulse=null,idlePulse=null;
