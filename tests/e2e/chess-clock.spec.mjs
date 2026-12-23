@@ -393,7 +393,10 @@ test('settings sheet: resume actually resumes, close leaves the clock paused', a
   await page.locator('#pause-btn').click();
   await page.locator('#settings-btn').click();
   await expect(page.locator('#settings-title')).toHaveText('Game paused');
-  await page.locator('#sheet-close').click();
+  const close = page.getByRole('button', { name: 'Close settings' });
+  await expect(close).toHaveText('');
+  await expect(close.locator('svg')).toBeVisible();
+  await close.click();
   await expect(page.locator('#settings-sheet')).toBeHidden();
   expect((await page.evaluate(() => chessClock.getState())).phase).toBe('paused');
   await page.locator('#settings-btn').click();

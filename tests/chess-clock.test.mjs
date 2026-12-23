@@ -82,5 +82,5 @@ test('chess-clock: named players, presets and resume', () => {
   assert.match(html, /settings.p2name/);
   // The paused sheet offers a real resume and a labelled close.
   assert.match(html, /id="sheet-resume"/);
-  assert.match(html, /id="sheet-close">Close</);
+  assert.match(html, /id="sheet-close" type="button" aria-label="Close settings">\s*<svg[^>]*aria-hidden="true"[^>]*><path[^>]*\/><\/svg>\s*<\/button>/);
 });
