@@ -117,8 +117,8 @@ header.nav nav a:focus-visible{outline:2px solid var(--orange-text);outline-offs
     min-block-size: 44px;
   }
 }
-/* At 320px, five 44px targets and four 12px gaps fit between the 20px gutters. */
-@media (max-width: 360px) {
+/* Five 44px targets, four 18px gaps and two 20px gutters need 332px. */
+@media (width < 332px) {
   header.nav nav { column-gap: 12px; }
 }
 
