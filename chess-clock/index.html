@@ -218,19 +218,17 @@
      instead of squashing buttons until their text spills out. */
   .sheet > * { flex: none; }
   .sheet-top {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    flex-wrap: wrap;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px;
     position: sticky; top: -16px; background: var(--bar-bg); padding: 6px 0; z-index: 2;
   }
-  /* Wraps onto its own row, still right-aligned, rather than overflowing
-     the sheet's right edge when the heading needs the width. */
-  .sheet-close-btn { margin-left: auto; }
-  .sheet h2 { font-size: 1.25rem; font-weight: 800; text-align: left; min-width: 0; }
+  .sheet h2 { font-size: 1.25rem; font-weight: 800; text-align: left; overflow-wrap: anywhere; }
   .sheet-close-btn {
-    min-height: 44px; padding: 8px 18px; border-radius: 999px; cursor: pointer;
+    display: grid; place-items: center; inline-size: 44px; block-size: 44px;
+    padding: 0; border-radius: 50%; cursor: pointer;
     border: 2px solid var(--line); background: var(--control-bg); color: var(--control-ink);
-    font-size: 0.95rem; font-weight: 800; flex: none;
+    flex: none;
   }
+  .sheet-close-btn svg { width: 24px; height: 24px; }
   .resume {
     min-height: 56px; border-radius: 16px; border: 0; cursor: pointer; width: 100%;
     background: var(--accent); color: var(--accent-ink); font-size: 1.15rem; font-weight: 800;
@@ -556,7 +554,9 @@ html[data-style="players"] .player.tap-depth::before {animation:lcd-press 240ms 
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title" tabindex="-1">
     <div class="sheet-top">
       <h2 id="settings-title">Game paused</h2>
-      <button class="sheet-close-btn" id="sheet-close">Close</button>
+      <button class="sheet-close-btn" id="sheet-close" type="button" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
     </div>
     <button class="resume" id="sheet-resume">Resume game</button>
 
