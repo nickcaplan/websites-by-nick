@@ -19,7 +19,7 @@ Prospective clients who want a modern, responsive website designed, built and ma
 - **Contact**: a short enquiry form ("Have a website in mind?"), sent through Formspree.
 - **Privacy & cookies**: describes what the site actually does.
 
-Every page has the same navigation, visible at all screen sizes, and the same footer with a single closing contact call to action.
+Every page has the same navigation, visible at all screen sizes, and the same footer with a single closing contact call to action. The phone navigation may wrap to another row, but it must never scroll or clip its destinations, including at 200% text size.
 
 ## Content requirements
 
@@ -55,7 +55,7 @@ Every page has the same navigation, visible at all screen sizes, and the same fo
 
 - Static site: plain HTML, shared CSS and vanilla JavaScript. No build step and no runtime dependencies unless Nick decides otherwise.
 - Hosted on GitHub Pages, deployed from `main`. Netlify is used only for pull request previews.
-- `main` is protected. Changes go through a pull request with passing checks (unit tests and browser tests on Chromium, Firefox, WebKit and mobile Chrome) and a verified preview.
+- `main` is protected. Changes go through a pull request with passing checks (unit tests and browser tests on Chromium, Firefox, WebKit and mobile Chrome) and a verified preview when one is explicitly requested.
 
 ## Out of scope
 

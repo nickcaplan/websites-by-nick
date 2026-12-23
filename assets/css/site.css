@@ -449,14 +449,13 @@ body[data-mobile="true"] .site-nav { padding: 22px 20px 14px; }
 body[data-mobile="true"] .nav-links { gap: 13px; }
 body[data-mobile="true"] .nav-links a:not(.nav-contact) { display: none; }
 body[data-mobile="true"] .nav-contact { align-items: center; display: inline-flex; gap: 7px; }
-/* Mobile page tabs: plain text on one row with the active page underlined. The row scrolls sideways when more pages are added, so the header never grows taller. */
-body[data-mobile="true"] .nav-chips { border-bottom: 1px solid var(--line); display: flex; flex-wrap: nowrap; gap: 24px; margin: 0 20px 18px; overflow-x: auto; padding: 0; scrollbar-width: none; }
-body[data-mobile="true"] .nav-chips::-webkit-scrollbar { display: none; }
-/* The tab row stays pinned while the page scrolls, so switching page never needs a scroll back to the top. The shell clips (not hides) its overflow on phones, because overflow hidden would stop sticky from working. */
+/* The retained Experience page wraps its mobile tabs instead of scrolling them. */
+body[data-mobile="true"] .nav-chips { border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; column-gap: 12px; margin: 0 20px 18px; padding: 0; }
+/* Keep the shell from becoming a scroll container that breaks the sticky tabs. */
 body[data-mobile="true"] .site-shell { overflow: clip; }
 body[data-mobile="true"] .nav-chips { background: var(--bg); box-shadow: -20px 0 0 var(--bg), 20px 0 0 var(--bg); position: sticky; top: 0; z-index: 8; }
 body[data-mobile="true"] .contact-form { scroll-margin-top: 56px; }
-body[data-mobile="true"] .nav-chips a { align-items: center; border-bottom: 2px solid transparent; color: var(--muted); display: flex; flex: 0 0 auto; font-size: 14px; line-height: 20px; margin-bottom: -1px; min-height: 48px; padding: 0; white-space: nowrap; }
+body[data-mobile="true"] .nav-chips a { align-items: center; border-bottom: 2px solid transparent; color: var(--muted); display: flex; flex: 0 0 auto; font-size: 14px; line-height: 1.4; min-height: 48px; min-width: 44px; padding: 0; justify-content: center; }
 body[data-mobile="true"] .nav-chips a[aria-current="page"] { border-bottom-color: var(--accent); color: var(--ink); font-weight: 600; }
 body[data-mobile="true"] .hero { padding: 24px 20px 30px; }
 body[data-mobile="true"] .hero h1 { font-size: clamp(38px, 11cqi, 48px); letter-spacing: -.065em; line-height: .98; margin: 14px 0 22px; }
