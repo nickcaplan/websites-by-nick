@@ -35,7 +35,11 @@ for(const width of[320,360,390,430,600,760,768,900,901,1100,1280,1600])for(const
  const g=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),f=r('.penframe'),nav=r('.pf-nav'),head=r('.penhead'),fixture=r('.connected-wire rect'),last=r('#hero-title .last'),lede=r('.hero-bottom'),links=[...document.querySelectorAll('header.nav nav a')].map(e=>e.getBoundingClientRect()),range=document.createRange();range.selectNodeContents(document.querySelector('#hero-title .line'));return{navLeft:nav.left-f.left,headingLeft:range.getBoundingClientRect().left-f.left,navGap:nav.top-head.bottom,fixtureGap:fixture.top-nav.bottom,bottom:f.bottom-last.bottom,ledeGap:lede.top-f.bottom,linkGaps:links.slice(1).map((r,i)=>r.left-links[i].right),singleRow:links.every(r=>r.top===links[0].top),overflow:document.documentElement.scrollWidth>innerWidth}});
  expect(g.navLeft).toBeGreaterThanOrEqual(24);expect(g.headingLeft).toBeGreaterThanOrEqual(24);expect(g.navGap).toBeGreaterThanOrEqual(18);expect(g.bottom).toBeGreaterThan(28);expect(g.overflow).toBe(false);
  if(width<=760){expect(g.fixtureGap).toBeGreaterThan(8);expect(g.ledeGap).toBeGreaterThan(12)}
- if(width<=600){expect(g.singleRow).toBe(true);for(const gap of g.linkGaps)expect(gap).toBeCloseTo(18,0)}
+ if(width<=600){
+  expect(g.singleRow).toBe(true);
+  const expectedGap=width<332?12:18;
+  for(const gap of g.linkGaps)expect(gap).toBeCloseTo(expectedGap,0);
+ }
 });
 for(const width of[390,1280])test(`subpage eyebrows charity wording and dark work surfaces ${width}`,async({page})=>{
  await page.setViewportSize({width,height:1000});await page.emulateMedia({reducedMotion:'reduce'});

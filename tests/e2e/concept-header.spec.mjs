@@ -15,9 +15,10 @@ for(const path of ['', 'about/','pricing/','charity/','contact/','experience/','
  test(`restyled nav is compact and has no brand dot ${path} ${width}`,async({page})=>{
   await page.setViewportSize({width,height:900});await page.goto('/homepage-concepts/'+path);
   await expect(page.locator('header .wordmark-dot')).toHaveCount(0);
-  expect(await page.locator('header nav').evaluate(e=>getComputedStyle(e).columnGap)).toBe('18px');
+  const gap=width<332?12:18;
+  expect(await page.locator('header nav').evaluate(e=>parseFloat(getComputedStyle(e).columnGap))).toBe(gap);
   const links=await page.locator('header nav a').all();
-  for(let i=1;i<links.length;i++){const a=await links[i-1].boundingBox(),b=await links[i].boundingBox();expect(Math.abs(b.x-a.x-a.width-18)).toBeLessThan(2)}
+  for(let i=1;i<links.length;i++){const a=await links[i-1].boundingBox(),b=await links[i].boundingBox();expect(Math.abs(b.x-a.x-a.width-gap)).toBeLessThan(2)}
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  });
 }

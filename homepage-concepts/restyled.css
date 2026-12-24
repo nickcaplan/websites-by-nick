@@ -106,7 +106,21 @@ header.nav nav{gap:18px;justify-content:flex-start}
 header.nav nav a[aria-current]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
 header.nav nav a:focus-visible{outline:2px solid var(--orange-text);outline-offset:4px;border-radius:2px}
 @media(max-width:760px){header.nav{padding-top:12px;padding-bottom:10px}}
-@media(max-width:600px){header.nav nav{gap:0 18px}}
+@media (max-width: 600px) {
+  header.nav nav { row-gap: 0; }
+}
+@media (max-width: 760px) {
+  header.nav nav a {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+  }
+}
+/* Five 44px targets, four 18px gaps and two 20px gutters need 332px. */
+@media (width < 332px) {
+  header.nav nav { column-gap: 12px; }
+}
 
 footer a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px}
 
