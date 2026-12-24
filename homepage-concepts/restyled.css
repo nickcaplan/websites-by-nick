@@ -35,6 +35,10 @@ body.dark { --surface: #29362e; --surface-strong: #344038; --line: #f2ede155; --
 .detail p { margin: 8px 0 0; }
 .contact-form { max-width: 700px; --error-ink: #a52c20; }
 .dark .contact-form { --error-ink: #ffb4a8; }
+@media (min-width: 1101px) {
+  .contact-page :is(.page-hero, .content) { max-width: 900px; }
+  .contact-page .contact-form { max-width: none; }
+}
 .contact-fields { display: grid; gap: 24px; }
 .contact-form [hidden] { display: none; }
 .form-field { display: grid; gap: 8px; }

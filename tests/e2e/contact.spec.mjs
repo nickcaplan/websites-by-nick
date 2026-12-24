@@ -197,3 +197,21 @@ test('contact form keeps a readable separation below the intro', async ({ page }
  const gap=await page.evaluate(()=>document.querySelector('.contact-form').getBoundingClientRect().top-document.querySelector('main .lede').getBoundingClientRect().bottom);
  expect(gap).toBeGreaterThanOrEqual(32);expect(gap).toBeLessThanOrEqual(64);
 });
+
+for (const [width, expectedColumn] of [[390, 350], [1280, 900], [1440, 900]]) {
+  test(`contact hero, content and fields share both edges at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/contact/');
+    const [hero, ...sections] = await page.evaluate(() => [
+      '.page-hero', 'main .content', '#contact-form', '#contact-name', '#contact-email', '#contact-message',
+    ].map(selector => {
+      const { left, right } = document.querySelector(selector).getBoundingClientRect();
+      return { left, right };
+    }));
+    expect(hero.right - hero.left).toBeCloseTo(expectedColumn, 0);
+    for (const section of sections) {
+      expect(section.left).toBeCloseTo(hero.left, 0);
+      expect(section.right).toBeCloseTo(hero.right, 0);
+    }
+  });
+}
