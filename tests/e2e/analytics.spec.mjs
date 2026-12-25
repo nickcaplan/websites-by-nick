@@ -35,6 +35,22 @@ test('preview acceptance does not pollute real analytics; preferences reopen and
   expect(await page.evaluate(() => localStorage.getItem('websites-by-nick-cookie-preferences'))).toBe('essential');
 });
 
+test('concept privacy source also has the named settings icon and preserves consent focus', async ({ page }) => {
+  await page.route(/googletagmanager|google-analytics/, route => route.abort());
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.addInitScript(() => localStorage.setItem('websites-by-nick-cookie-preferences', 'essential'));
+  await page.goto('/homepage-concepts/privacy/');
+  await expect(page).toHaveURL(/\/homepage-concepts\/privacy\/$/);
+  const prefs = page.getByRole('button', { name: 'Cookie preferences', exact: true });
+  await expect(prefs.locator('.cookie-cta-icon')).toBeVisible();
+  await expect(prefs.locator('.cookie-cta-icon')).toHaveAttribute('aria-hidden', 'true');
+  await prefs.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Allow analytics', exact: true })).toBeFocused();
+  await page.getByRole('button', { name: 'Reject analytics', exact: true }).click();
+  await expect(prefs).toBeFocused();
+});
+
 test('blocked storage still permits an in-page choice', async ({ page }) => {
   await page.addInitScript(() => { Storage.prototype.getItem = Storage.prototype.setItem = function () { throw Error('blocked'); }; });
   await page.goto('/');
@@ -104,7 +120,10 @@ for (const theme of ['light', 'dark']) test(`consent contrast and enlarged-text 
   await page.setViewportSize({ width: 320, height: 700 });
   await page.addInitScript(t => localStorage.setItem('nick-theme', t), theme);
   await page.goto('/privacy/');
-  const contrast = await page.locator('[data-cookie-choice="analytics"]').evaluate(el => {
+  const allow = page.getByRole('button', { name: 'Allow analytics', exact: true });
+  const reject = page.getByRole('button', { name: 'Reject analytics', exact: true });
+  const settings = page.getByRole('button', { name: 'Cookie preferences', exact: true });
+  const contrast = await allow.evaluate(el => {
     const lum = c => { const rgb = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722; };
     const s = getComputedStyle(el), a = lum(s.color), b = lum(s.backgroundColor);
     return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
@@ -115,7 +134,27 @@ for (const theme of ['light', 'dark']) test(`consent contrast and enlarged-text 
     const sizes = elements.map(el => parseFloat(getComputedStyle(el).fontSize));
     elements.forEach((el, i) => { el.style.fontSize = sizes[i] * 2 + 'px'; });
   });
-  const reject = page.locator('[data-cookie-choice="essential"]');
+  const buttonPaint = el => {
+    const { backgroundColor, color, borderColor, fontWeight } = getComputedStyle(el);
+    const { width, height } = el.getBoundingClientRect();
+    return { backgroundColor, color, borderColor, fontWeight, width, height };
+  };
+  expect(await allow.evaluate(buttonPaint)).toEqual(await reject.evaluate(buttonPaint));
+  for (const control of [allow, reject, settings]) {
+    const icon = control.locator('.cta-end svg');
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveAttribute('aria-hidden', 'true');
+    const contained = await control.evaluate(el => {
+      const labelTail = el.querySelector('.cta-end');
+      const icon = labelTail.querySelector('svg').getBoundingClientRect();
+      const button = el.getBoundingClientRect();
+      return { whiteSpace: getComputedStyle(labelTail).whiteSpace, inlineStart: icon.left - button.left, inlineEnd: button.right - icon.right, blockStart: icon.top - button.top, blockEnd: button.bottom - icon.bottom };
+    });
+    expect(contained.whiteSpace).toBe('nowrap');
+    for (const [edge, inset] of Object.entries(contained).filter(([edge]) => edge !== 'whiteSpace')) {
+      expect(inset, `${await control.textContent()}: ${edge}`).toBeGreaterThanOrEqual(0);
+    }
+  }
   await reject.scrollIntoViewIfNeeded();
   await expect(reject).toBeVisible();
   const bounds = await reject.boundingBox();
@@ -347,3 +386,43 @@ for(const signal of['broadcast','storage'])test(`background ${signal} withdrawal
  await page.addInitScript(()=>{Storage.prototype.setItem=Storage.prototype.removeItem=function(){throw Error('blocked')};Object.defineProperty(document,'cookie',{get:()=>'',set:()=>{}});const Native=window.BroadcastChannel;window.BroadcastChannel=class extends Native{constructor(name){super(name);window.testConsentChannel=this}}});
  await page.goto('https://websitesbynick.co.uk/');await page.locator('[data-cookie-choice="analytics"]').click();await expect(page.locator('[data-google-analytics]')).toHaveCount(1);await expect(page.locator('#cookie-warning-dismiss')).toBeFocused();await page.locator('#cookie-warning-dismiss').click();const input=page.getByRole('textbox',{name:'Your message'});await input.focus();await page.evaluate(signal=>{if(signal==='broadcast')window.testConsentChannel.onmessage({data:'essential'});else window.dispatchEvent(new StorageEvent('storage',{key:'websites-by-nick-cookie-preferences',newValue:'essential',storageArea:localStorage}))},signal);await expect(page.locator('#cookie-save-warning')).toBeVisible();await expect(input).toBeFocused();expect(await page.evaluate(()=>window['ga-disable-G-TESTONLY123'])).toBe(true);
 });
+
+for (const [surface, path] of [['site', '/privacy/'], ['concept', '/homepage-concepts/privacy/']]) {
+  for (const theme of ['dark', 'light']) {
+    test(`${surface} presents both consent choices before scrolling at 320x568/200% in ${theme}`, async ({ page }, testInfo) => {
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.addInitScript(t => localStorage.setItem('nick-theme', t), theme);
+      await page.goto(path);
+      const banner = page.locator('#cookie-consent-panel');
+      await expect(banner).toBeVisible();
+      await banner.evaluate(async el => {
+        await document.fonts.ready;
+        const elements = [el, ...el.querySelectorAll('*')];
+        const sizes = elements.map(node => parseFloat(getComputedStyle(node).fontSize));
+        elements.forEach((node, i) => { node.style.fontSize = `${sizes[i] * 2}px`; });
+      });
+      const view = await banner.evaluate(el => {
+        const panel = el.getBoundingClientRect();
+        const buttons = Array.from(el.querySelectorAll('[data-cookie-choice]'), button => {
+          const box = button.getBoundingClientRect();
+          const label = button.firstElementChild;
+          const labelHeight = label.getBoundingClientRect().height;
+          const lineHeight = parseFloat(getComputedStyle(label).lineHeight);
+          return { width: box.width, height: box.height, top: box.top, bottom: box.bottom, oneLine: labelHeight < 1.5 * lineHeight };
+        });
+        return { top: Math.max(0, panel.top), bottom: Math.min(innerHeight, panel.bottom), scrollTop: el.scrollTop, buttons };
+      });
+      await page.screenshot({ path: testInfo.outputPath(`${surface}-${theme}-short-consent.png`) });
+      const [allow, reject] = view.buttons;
+      expect(view.scrollTop).toBe(0);
+      expect(allow.bottom).toBeLessThan(reject.top);
+      expect([allow.width, allow.height]).toEqual([reject.width, reject.height]);
+      for (const button of view.buttons) {
+        expect(button.oneLine).toBe(true);
+        expect(button.top).toBeGreaterThan(view.top);
+        expect(button.bottom).toBeLessThan(view.bottom);
+      }
+    });
+  }
+}
