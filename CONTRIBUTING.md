@@ -1,5 +1,7 @@
 # Working in this repo
 
+Use the [shared QA and release checklist](https://github.com/nickcaplan/site-qa/blob/main/qa/README.md) alongside this repository's own checks.
+
 Guidance for anyone contributing changes, including automated contributors. The requirements are in `docs/PROJECT-BRIEF.md` and important decisions are logged in `docs/decisions.md`; this file covers how to work here.
 
 ## What the site is
