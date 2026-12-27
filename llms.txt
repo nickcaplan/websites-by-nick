@@ -1,0 +1,19 @@
+# Websites by Nick
+
+> Websites designed and built by Nick Caplan: business sites, creative portfolios, event and community platforms, and custom web applications.
+
+This file lists the public pages of https://websitesbynick.co.uk for language models and other automated readers. Everything listed is public. Case studies, the prospect index and other working pages carry noindex on the site and are left out of this file.
+
+## Pages
+
+- [Home](https://websitesbynick.co.uk/): what Nick builds, with examples of recent work.
+- [About](https://websitesbynick.co.uk/about/): the kinds of website he builds, and the over 15 years of engineering behind them.
+- [Pricing](https://websitesbynick.co.uk/pricing/): guide prices. Starter from £500, Content & growth from £2,200, bespoke projects priced per project. Every project is quoted individually, in writing, before work starts.
+- [Charity](https://websitesbynick.co.uk/charity/): free websites and repairs for a limited number of registered charities each year.
+- [Experience](https://websitesbynick.co.uk/experience/): Nick's career history and the engineering experience behind the work.
+- [Contact](https://websitesbynick.co.uk/contact/): an enquiry form to start a project.
+- [Privacy & cookies](https://websitesbynick.co.uk/privacy/): how the site uses information and optional analytics cookies.
+
+## Notes
+
+- Sitemap: https://websitesbynick.co.uk/sitemap.xml
