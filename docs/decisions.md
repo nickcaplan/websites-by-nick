@@ -1,5 +1,9 @@
 # Decisions
 
+## 27 December 2026: A pill's label is centred between its left edge and its icon
+
+On a pill with a fixed right-hand icon, the label is centred in the space between the pill's left edge and the icon, so the gap either side of the label matches. The icon keeps its 1rem inset in a fixed 1em box; the label's left padding is that same gap, and the right padding is the gap plus the icon lane. The arrow is sized in em so the lane and both gaps hold at every text size. Before this the contact form's Send message label was centred in the whole pill: 49px of empty pill to its left and 8px to the envelope at 390px wide, which Nick called off balance (27 December 2026). The same rule now applies to the pill CTAs on the public pages.
+
 ## 21 November 2026: Flip-and-slam clock greeting
 
 On each document load the opening illustration runs the chosen 700ms flip-and-slam sequence: alternating top-button presses and vertical readout flips, with the case, Play and time tiles stationary. The selected time stays correct throughout. Controls work immediately, no sound plays, and reduced-motion visitors see the final state without animation. Preset changes do not replay it.
