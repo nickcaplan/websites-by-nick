@@ -265,7 +265,8 @@
 /* Phone views on every project card: the same treatment as the Samantha Fernando card. */
 .work .project .mock-phone{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #22312a;border-radius:10px;box-shadow:0 12px 28px #22312a40;background:#fff}
 .dark .work .project .mock-phone{border-color:#ffffff59;box-shadow:0 12px 28px #00000066}
-@media(max-width:900px){.work .project .mock-phone{height:78%;right:3%;top:auto;bottom:3.5%;transform:none;border-width:2px;border-radius:8px}}
+@media(max-width:900px){.work .project .mock-phone{height:78%;right:3%;top:auto;bottom:3.5%;transform:none;border-width:2px;border-radius:8px}
+ .work .project-cmp .mock-phone{height:56%;right:2.5%;bottom:3%}}
 /* One whole image per project card: no slices, no scroll reveal. */
 .work .project-sam .project-image,.work .project-foa .project-image,.work .project-cmp .project-image{position:relative;overflow:hidden}
 .work .project-sam .project-image{aspect-ratio:922 / 577}
@@ -276,7 +277,9 @@
 .work .project-cmp .cmp-narrow{display:none}
 @media(max-width:600px){.work .project-cmp .cmp-wide{display:none}.work .project-cmp .cmp-narrow{display:block}}
 /* Light mode: the Samantha Fernando card shows her site in its own light theme on both screens. The light capture is laid over the hidden slice stage, so the card keeps the exact height it has in dark. The phone sits to the right so it clears the page name. */
-.work .project-sam .sam-shot,.work .project-sam .sam-phone{display:none}
+.work .project-sam .sam-shot,.work .project-sam .sam-phone,.work .project-sam .sam-phone-dark{display:none}
+.dark .work .project-sam .sam-phone-dark{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #ffffff59;border-radius:10px;box-shadow:0 12px 28px #00000066;background:#111}
+@media(max-width:900px){.dark .work .project-sam .sam-phone-dark{height:84%;right:3%;border-width:2px;border-radius:8px}}
 body:not(.dark) .work .project-sam .project-image{position:relative}
 body:not(.dark) .work .project-sam .sam-shot{display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:1;border-radius:4px}
 body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #22312a;border-radius:10px;box-shadow:0 12px 28px #22312a40;background:#fff}
