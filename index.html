@@ -262,6 +262,10 @@
 
 </style>
 <style>
+/* Phone views on every project card: the same treatment as the Samantha Fernando card. */
+.work .project .mock-phone{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #22312a;border-radius:10px;box-shadow:0 12px 28px #22312a40;background:#fff}
+.dark .work .project .mock-phone{border-color:#ffffff59;box-shadow:0 12px 28px #00000066}
+@media(max-width:900px){.work .project .mock-phone{height:84%;right:3%;border-width:2px;border-radius:8px}}
 /* One whole image per project card: no slices, no scroll reveal. */
 .work .project-sam .project-image,.work .project-foa .project-image,.work .project-cmp .project-image{position:relative;overflow:hidden}
 .work .project-sam .project-image{aspect-ratio:922 / 577}
@@ -380,6 +384,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           href="https://www.thefriendsofashley.org/"
           ><div class="project-image">
             <img class="shot" loading="lazy" src="/assets/images/work/foa-newsletter-whole.webp" width="1280" height="800" alt="The Friends of Ashley website: the Christmas Round-up newsletter page" />
+            <img class="mock-phone" loading="lazy" src="/assets/images/work/foa-phone-390w.webp" width="390" height="844" alt="The Friends of Ashley website on a phone" />
           </div>
           <div class="project-title">
             <div>
@@ -398,6 +403,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           ><div class="project-image">
             <img class="shot cmp-wide" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" width="1280" height="444" alt="Compass media planning app: a recommended media plan with budget and reach figures" />
             <img class="shot cmp-narrow" loading="lazy" src="/assets/images/work/compass-plan-whole-390w.webp" width="900" height="498" alt="Compass media planning app: a recommended media plan with budget and reach figures" />
+            <img class="mock-phone" loading="lazy" src="/assets/images/work/compass-phone-390w.webp" width="390" height="844" alt="Compass media planning app on a phone" />
           </div>
           <div class="project-title">
             <div>
@@ -411,6 +417,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
         <a class="project project-portal" href="https://nickcaplan.github.io/colourstrings-portal-guide/" aria-labelledby="music-portal-title music-portal-guide">
           <div class="project-image">
             <img src="/assets/images/work/music-school-register-dark.webp" width="1090" height="631" alt="Music School Portal register with lesson dates, attendance and per-lesson actions" loading="lazy" decoding="async" />
+            <img class="mock-phone" loading="lazy" src="/assets/images/work/portal-phone-390w.webp" width="390" height="844" alt="The Music School Portal on a phone" />
           </div>
           <div class="project-title"><div><p>ADMINISTRATION SYSTEM &middot; SCHOOL OPERATIONS</p><h3 id="music-portal-title">Music School Portal</h3></div><span aria-hidden="true">↗</span></div>
           <span id="music-portal-guide" class="sr-only">user guide</span>
