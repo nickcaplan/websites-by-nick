@@ -172,3 +172,10 @@ footer h2 em {
   color: inherit;
   font-weight: inherit;
 }
+
+
+/* Light mode: the drawn browser in the hero takes the sand fill, so the drawing
+   reads as a page rather than a floating outline. Dark mode keeps its paper. */
+body:not(.dark) #hero-title { position: relative; isolation: isolate; }
+body:not(.dark) #hero-title .penframe { z-index: -2; }
+body:not(.dark) #hero-title .pf-frame { fill: #e5e3d8; }
