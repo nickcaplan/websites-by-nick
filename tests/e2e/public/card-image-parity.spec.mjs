@@ -19,7 +19,10 @@ for(const width of[390,1440])for(const [name,selector] of CARDS)test(`card image
  await page.evaluate(()=>document.querySelectorAll('.work img').forEach(i=>i.removeAttribute('loading')));
  for(const img of await card.locator('img').all())await expect.poll(()=>img.evaluate(e=>e.complete&&e.naturalWidth>0)).toBe(true);
  await page.waitForTimeout(400);
- const shot=await page.locator(`${selector} .project-image`).screenshot();
+ // Capture the frame's own rectangle rather than relying on each engine's
+ // element-screenshot behaviour, so every browser compares the same pixels.
+ const box=await page.locator(`${selector} .project-image`).boundingBox();
+ const shot=await page.screenshot({scale:'css',clip:{x:Math.round(box.x),y:Math.round(box.y),width:Math.round(box.width),height:Math.round(box.height)}});
  const reference=ref(name,width);
  const diff=await page.evaluate(async([a,b])=>{
   const load=(s)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/png;base64,'+s});
