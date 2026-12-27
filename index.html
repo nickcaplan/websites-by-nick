@@ -252,27 +252,26 @@
 </style>
 <style>
 /* The newsletter has already been cropped to the public page content. */
-.work .project-foa .cmp-stage-foa{aspect-ratio:1280 / 797}
 .work .project-portal .project-title{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
 .work .project-portal .portal-description{padding-inline:18px;max-width:48ch;color:inherit}
 @media(max-width:900px){.work .project-portal .portal-description{padding-inline:12px}}
 </style>
 <style>
 /* Trim unused screenshot canvas, keeping the actual page fragments intact. */
-.work .project-sam .cmp-stage-sam{width:112.280702%;margin-left:-6.140351%}
-.work .project-cmp .project-image{position:relative;aspect-ratio:1190.4 / 411.32;overflow:hidden}
-.work .project-cmp:hover .cmp-stage-compass{transform:none}
-.work .project-cmp .cmp-stage-compass{position:absolute;width:107.526882%;left:-4.301075%;top:-10.891763%;}
-@media(max-width:600px){
- .work .project-cmp .project-image{aspect-ratio:1126.4 / 620.622222}
- .work .project-cmp .cmp-stage-compass{width:113.636364%;left:-6.818182%;top:-9.281008%}
-}
+.work .project-cmp .project-image{position:relative;overflow:hidden}
+
 </style>
 <style>
+/* One whole image per project card: no slices, no scroll reveal. */
+.work .project-sam .project-image,.work .project-foa .project-image,.work .project-cmp .project-image{position:relative;overflow:hidden}
+.work .project-sam .project-image{aspect-ratio:922 / 577.4}
+.work .project-foa .project-image{aspect-ratio:922 / 574.8}
+.work .project-cmp .project-image{aspect-ratio:922 / 318.6}
+@media(max-width:600px){.work .project-cmp .project-image{aspect-ratio:1126.4 / 620.6}}
+.work .project .shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 /* Light mode: the Samantha Fernando card shows her site in its own light theme on both screens. The light capture is laid over the hidden slice stage, so the card keeps the exact height it has in dark. The phone sits to the right so it clears the page name. */
 .work .project-sam .sam-shot,.work .project-sam .sam-phone{display:none}
 body:not(.dark) .work .project-sam .project-image{position:relative}
-body:not(.dark) .work .project-sam .cmp-stage-sam{visibility:hidden}
 body:not(.dark) .work .project-sam .sam-shot{display:block;position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top center;z-index:1;border-radius:4px}
 body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #22312a;border-radius:10px;box-shadow:0 12px 28px #22312a40;background:#fff}
 @media(max-width:900px){body:not(.dark) .work .project-sam .sam-phone{height:84%;right:3%;border-width:2px;border-radius:8px}}
@@ -361,14 +360,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
         </div>
         <a class="project project-sam" href="https://www.samanthafernando.com/"
           ><div class="project-image">
-            <div class="cmp-stage cmp-stage-sam">
-              <img class="cmp" loading="lazy" src="/assets/images/work/sam-watch-desk-dark-1280w-c1.webp" width="1280" height="76" alt="Samantha Fernando website, Watch page with performance films" style="--l:0.00%;--t:0.00%;--w:100.00%;--h:10.66%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/sam-watch-desk-dark-1280w-c2.webp" width="640" height="170" alt="" style="--l:5.47%;--t:15.43%;--w:50.00%;--h:23.84%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/sam-watch-desk-dark-1280w-c3.webp" width="1140" height="56" alt="" style="--l:5.47%;--t:40.67%;--w:89.06%;--h:7.85%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/sam-watch-desk-dark-1280w-c4.webp" width="368" height="349" alt="" style="--l:6.25%;--t:51.05%;--w:28.75%;--h:48.95%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/sam-watch-desk-dark-1280w-c5.webp" width="368" height="349" alt="" style="--l:35.62%;--t:51.05%;--w:28.75%;--h:48.95%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/sam-watch-desk-dark-1280w-c6.webp" width="368" height="349" alt="" style="--l:65.00%;--t:51.05%;--w:28.75%;--h:48.95%" />
-            </div>
+            <img class="shot" loading="lazy" src="/assets/images/work/sam-watch-desk-whole.webp" alt="" />
             <img class="sam-shot" loading="lazy" src="/assets/images/work/sam-watch-light-1280w.webp" width="1280" height="802" alt="" />
             <img class="sam-phone" loading="lazy" src="/assets/images/work/sam-phone-light-390w.webp" width="390" height="844" alt="" />
           </div>
@@ -385,11 +377,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           class="project project-foa"
           href="https://www.thefriendsofashley.org/"
           ><div class="project-image">
-            <div class="cmp-stage cmp-stage-foa">
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c1.webp" width="1280" height="147" alt="The Friends of Ashley newsletter, with the Christmas Round-up pinned beside the issue archive" style="--l:0%;--t:0.000000%;--w:100%;--h:18.444166%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c2.webp" width="1280" height="193" alt="" style="--l:0%;--t:18.444166%;--w:100%;--h:24.215809%" />
-              <img class="cmp" loading="lazy" src="/assets/images/work/foa-newsletter-c3.webp" width="1280" height="457" alt="" style="--l:0%;--t:42.659975%;--w:100%;--h:57.340025%" />
-            </div>
+            <img class="shot" loading="lazy" src="/assets/images/work/foa-newsletter-whole.webp" alt="" />
           </div>
           <div class="project-title">
             <div>
@@ -406,12 +394,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           target="_blank"
           rel="noreferrer"
           ><div class="project-image">
-            <div class="cmp-stage cmp-stage-compass">
-              <img class="cmp cp-p1" src="/assets/images/work/hp-compass-plan-desk-dark-c1.webp" width="660" height="170" loading="lazy" alt="Compass media planner: a recommended plan with budget, estimated results and publisher breakdown, plus a list of saved sample plans" style="--l:4.00%;--t:8.00%;--w:51.56%;--h:30.36%" />
-              <img class="cmp cp-p2" src="/assets/images/work/hp-compass-plan-desk-dark-c2.webp" width="720" height="185" loading="lazy" alt="" style="--l:4.00%;--t:44.00%;--w:56.25%;--h:33.04%" />
-              <img class="cmp cp-phone-hide" src="/assets/images/work/hp-compass-plan-desk-dark-c3.webp" width="720" height="85" loading="lazy" alt="" style="--l:62.00%;--t:72.00%;--w:35.00%;--h:9.45%" />
-              <img class="cmp cp-phone-hide" src="/assets/images/work/hp-compass-plans-desk-dark-c4.webp" width="750" height="560" loading="lazy" alt="" style="--l:62.00%;--t:8.00%;--w:35.00%;--h:59.75%" />
-            </div>
+            <img class="shot" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" alt="" />
           </div>
           <div class="project-title">
             <div>
