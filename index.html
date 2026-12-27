@@ -269,7 +269,8 @@
 .work .project-cmp .project-image{aspect-ratio:922 / 318.6}
 @media(max-width:600px){.work .project-cmp .project-image{aspect-ratio:336 / 185}}
 .work .project .shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.work .project picture{display:block;width:100%;height:100%}
+.work .project-cmp .cmp-narrow{display:none}
+@media(max-width:600px){.work .project-cmp .cmp-wide{display:none}.work .project-cmp .cmp-narrow{display:block}}
 /* Light mode: the Samantha Fernando card shows her site in its own light theme on both screens. The light capture is laid over the hidden slice stage, so the card keeps the exact height it has in dark. The phone sits to the right so it clears the page name. */
 .work .project-sam .sam-shot,.work .project-sam .sam-phone{display:none}
 body:not(.dark) .work .project-sam .project-image{position:relative}
@@ -361,9 +362,9 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
         </div>
         <a class="project project-sam" href="https://www.samanthafernando.com/"
           ><div class="project-image">
-            <img class="shot" loading="lazy" src="/assets/images/work/sam-watch-desk-whole.webp" alt="" />
-            <img class="sam-shot" loading="lazy" src="/assets/images/work/sam-watch-light-1280w.webp" width="1280" height="802" alt="" />
-            <img class="sam-phone" loading="lazy" src="/assets/images/work/sam-phone-light-390w.webp" width="390" height="844" alt="" />
+            <img class="shot" loading="lazy" src="/assets/images/work/sam-watch-desk-whole.webp" width="1280" height="804" alt="Samantha Fernando website: the Watch page, dark theme" />
+            <img class="sam-shot" loading="lazy" src="/assets/images/work/sam-watch-light-1280w.webp" width="1280" height="804" alt="Samantha Fernando website: the Watch page, light theme" />
+            <img class="sam-phone" loading="lazy" src="/assets/images/work/sam-phone-light-390w.webp" width="390" height="844" alt="Samantha Fernando website on a phone" />
           </div>
           <div class="project-title">
             <div>
@@ -378,7 +379,7 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           class="project project-foa"
           href="https://www.thefriendsofashley.org/"
           ><div class="project-image">
-            <img class="shot" loading="lazy" src="/assets/images/work/foa-newsletter-whole.webp" alt="" />
+            <img class="shot" loading="lazy" src="/assets/images/work/foa-newsletter-whole.webp" width="1280" height="800" alt="The Friends of Ashley website: the Christmas Round-up newsletter page" />
           </div>
           <div class="project-title">
             <div>
@@ -395,7 +396,8 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           target="_blank"
           rel="noreferrer"
           ><div class="project-image">
-            <picture><source media="(max-width:600px)" srcset="/assets/images/work/compass-plan-whole-390w.webp" /><img class="shot" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" alt="" /></picture>
+            <img class="shot cmp-wide" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" width="1280" height="444" alt="Compass media planning app: a recommended media plan with budget and reach figures" />
+            <img class="shot cmp-narrow" loading="lazy" src="/assets/images/work/compass-plan-whole-390w.webp" width="900" height="498" alt="Compass media planning app: a recommended media plan with budget and reach figures" />
           </div>
           <div class="project-title">
             <div>
