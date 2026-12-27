@@ -33,6 +33,7 @@ export async function checkPublicDeployment(base,{netlify=false,productionNetlif
   ['homepage-concepts/pages.css',/css/,''],
   ['robots.txt',/text\/plain/,'Sitemap: https://websitesbynick.co.uk/sitemap.xml'],
   ['sitemap.xml',/xml/,'https://websitesbynick.co.uk/about/'],
+  ['llms.txt',/text\/plain/,'# Websites by Nick'],
   ['assets/images/social-homepage-portrait.png',/image\/png/,''],
  ]){
   const url=new URL(path,origin),r=await fetcher(url,{redirect:'manual'});
