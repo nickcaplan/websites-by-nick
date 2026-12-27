@@ -149,6 +149,7 @@ body:not(.dark) .contact-form .whatsapp-icon{color:#25d366}
 /* .cta span enlarges spans for the icon; the last-word wrapper must stay at label size. */
 .cta .link-icon-word,.footer-cta .link-icon-word,.go .link-icon-word{font-size:inherit;white-space:nowrap}
 footer > .footer-cta.cta > .link-icon-word,footer > .footer-cta.cta .link-icon-word{font-size:inherit}
+footer > .footer-cta.cta .link-action-icon{line-height:1;vertical-align:middle}
 .contact-form .button{padding-inline:calc(1.5em + 1.5rem)}
 .contact-form .button:has(.mail-icon){gap:.5rem;padding-inline:1.5rem;flex-wrap:nowrap}
 .contact-form .button .mail-icon{position:static;translate:none;width:1.5em;height:1.5em;margin:0 0 0 .5rem}
