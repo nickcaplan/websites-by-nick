@@ -25,9 +25,11 @@ for(const width of[390,1440])for(const [name,selector] of CARDS)test(`card image
   const load=(s)=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:image/png;base64,'+s});
   const [x,y]=await Promise.all([load(a),load(b)]);
   // Compare the left 55% of the image box: the phone sits on the right and is not part of the picture.
-  const w=Math.round(x.width*0.55),h=x.height;
+  // Compare at a common small size: a reference captured at a different scale
+  // still compares like for like, and a wrong picture still differs sharply.
+  const w=200,h=Math.round(200*x.height/x.width);
   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
-  g.drawImage(x,0,0);const dx=g.getImageData(0,0,w,h).data;
+  g.drawImage(x,0,0,w,h);const dx=g.getImageData(0,0,w,h).data;
   g.clearRect(0,0,w,h);g.drawImage(y,0,0,w,h);const dy=g.getImageData(0,0,w,h).data;
   let sum=0;for(let i=0;i<dx.length;i+=4){sum+=Math.abs(dx[i]-dy[i])+Math.abs(dx[i+1]-dy[i+1])+Math.abs(dx[i+2]-dy[i+2])}
   return {mean:sum/(w*h*3),widths:[x.width,y.width],heights:[x.height,y.height]};
