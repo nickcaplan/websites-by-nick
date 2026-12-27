@@ -141,14 +141,19 @@ body:not(.dark) .contact-form .whatsapp-icon{color:#25d366}
    List rows and cards that anchor an arrow at the far edge, plain text links,
    icon-only controls and the cookie banner keep their own patterns. */
 .link-action-icon{display:inline-block;font-size:1.3em;margin-left:.5rem;white-space:nowrap;line-height:1;vertical-align:baseline;text-decoration:none}
-.cta:has(>.link-action-icon),.footer-cta:has(>.link-action-icon),.go:has(>.link-action-icon){gap:.5rem;padding-inline:1rem;text-align:center;justify-content:center;flex-wrap:nowrap}
-.cta>.link-action-icon,.footer-cta>.link-action-icon,.go>.link-action-icon{position:static;translate:none;width:auto;margin:0}
+/* Inline flow, not flex: the label and its icon are one centred run of text, so
+   a wrapped label keeps the icon beside its last word instead of letting it
+   drift to the pill's right edge. */
+.cta:has(.link-action-icon),.footer-cta:has(.link-action-icon),.go:has(.link-action-icon){display:inline-block;padding-inline:1rem;text-align:center}
+.cta .link-action-icon,.footer-cta .link-action-icon,.go .link-action-icon{position:static;translate:none;width:auto;margin:0 0 0 .5rem}
+/* .cta span enlarges spans for the icon; the last-word wrapper must stay at label size. */
+.cta .link-icon-word,.footer-cta .link-icon-word,.go .link-icon-word{font-size:inherit;white-space:nowrap}
 .contact-form .button{padding-inline:calc(1.5em + 1.5rem)}
 .contact-form .button:has(.mail-icon){gap:.5rem;padding-inline:1.5rem;flex-wrap:nowrap}
 .contact-form .button .mail-icon{position:static;translate:none;width:1.5em;height:1.5em;margin:0 0 0 .5rem}
 /* The icon rides with its word, so an enlarged label can never strand it. */
 .contact-form .button .cta-end{white-space:nowrap}
-footer > .footer-cta.cta:has(>.link-action-icon){gap:.5rem;padding-inline:1rem;text-align:center;flex-wrap:nowrap}
+footer > .footer-cta.cta:has(.link-action-icon){gap:.5rem;padding-inline:1rem;text-align:center;flex-wrap:nowrap}
 .cta,.footer-cta,.card .go{min-height:44px;align-items:center}
 
 .link-icon-word{white-space:nowrap}

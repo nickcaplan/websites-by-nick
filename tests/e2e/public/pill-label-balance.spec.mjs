@@ -6,9 +6,9 @@ import {test,expect} from '@playwright/test';
 // of its own. List rows and cards that anchor an arrow at the far edge, plain
 // text links, icon-only controls and the cookie banner are not matched here.
 const routes = {
-  '/': '.cta:has(>.link-action-icon)',
-  '/about/': '.cta:has(>.link-action-icon)',
-  '/contact/': '.contact-form .button-primary, .footer-cta.cta:has(>.link-action-icon)',
+  '/': '.cta:has(.link-action-icon)',
+  '/about/': '.cta:has(.link-action-icon)',
+  '/contact/': '.contact-form .button-primary, .footer-cta.cta:has(.link-action-icon)',
 };
 
 for (const width of [320, 390, 1280]) for (const scale of [1, 2]) test(`pill label and icon sit together after the words ${width} ${scale}x text`, async ({page}) => {
@@ -45,7 +45,10 @@ for (const width of [320, 390, 1280]) for (const scale of [1, 2]) test(`pill lab
           for (const box of r.getClientRects()) if (box.width > 1) rects.push(box);
         }
         const i = icon.getBoundingClientRect();
-        const lastLine = rects.reduce((lowest, r) => (!lowest || r.top > lowest.top + 0.5 || (Math.abs(r.top - lowest.top) <= 0.5 && r.left > lowest.left) ? r : lowest), null);
+        // The word the icon follows: the rightmost text box on the icon's line.
+        const mid = (i.top + i.bottom) / 2;
+        const near = rects.filter(r => Math.abs((r.top + r.bottom) / 2 - mid) < Math.max(12, i.height / 2));
+        const lastLine = (near.length ? near : rects).reduce((lowest, r) => (!lowest || r.right > lowest.right ? r : lowest), null);
         const left = Math.min(...rects.map(r => r.left), i.left);
         const right = Math.max(...rects.map(r => r.right), i.right);
         const labelTop = Math.min(...rects.map(r => r.top));
