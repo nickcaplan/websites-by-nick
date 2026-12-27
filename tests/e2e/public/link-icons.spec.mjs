@@ -10,22 +10,23 @@ for(const width of [320,390,1440])for(const scale of [1,2])test(`link action ico
  const href=await a.getAttribute('href'),symbol=await a.locator('.link-action-icon').textContent();expect(symbol).toBe(href.startsWith('#')?'↓':href.startsWith('http')?'↗':'→');await expect(a.locator('.link-action-icon')).toHaveAttribute('aria-hidden','true');
  const control=await a.evaluate(e=>e.matches('.cta,.footer-cta,.go'));
  if(control){
- await expect(a.locator(':scope > .link-action-icon')).toHaveCount(1);
- await expect(a.locator('.link-icon-word')).toHaveCount(0);
- const lane=await a.evaluate(e=>{
-   const icon=e.querySelector('.link-action-icon'),i=icon.getBoundingClientRect(),b=e.getBoundingClientRect(),cs=getComputedStyle(e),is=getComputedStyle(icon);
-   // Use local CSS coordinates for lane placement: pricing cards are rotated.
+ await expect(a.locator('.link-icon-word')).toHaveCount(1);
+ expect(await a.locator('.link-icon-word').evaluate(e=>getComputedStyle(e).whiteSpace),route+' last word and icon stay together').toBe('nowrap');
+ const inline=await a.evaluate(e=>{
+   const icon=e.querySelector('.link-action-icon'),i=icon.getBoundingClientRect(),b=e.getBoundingClientRect(),is=getComputedStyle(icon);
    const texts=[];
    const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;
    while(n=tw.nextNode())if(!icon.contains(n)&&n.textContent.trim()){
-     const t=document.createRange();t.selectNodeContents(n);for(const x of t.getClientRects())texts.push({left:x.left,right:x.right});
+     const t=document.createRange();t.selectNodeContents(n);for(const x of t.getClientRects())if(x.width>1)texts.push({left:x.left,right:x.right,top:x.top,bottom:x.bottom});
    }
-   return {position:is.position,inset:Math.abs(e.clientWidth-(parseFloat(is.left)+parseFloat(is.width)+parseFloat(is.right))),center:Math.abs(parseFloat(is.top)-e.clientHeight/2),clear:texts.every(t=>t.right<=i.left-2)};
+   const mid=(i.top+i.bottom)/2;const near=texts.filter(r=>Math.abs((r.top+r.bottom)/2-mid)<Math.max(12,i.height/2));const pool=near.length?near:texts;const last=pool.reduce((lo,r)=>(!lo||r.right>lo.right?r:lo),null);
+   return {position:is.position,gap:i.left-last.right,sameLine:i.top<last.bottom+1&&i.bottom>last.top-1,inside:i.left>=b.left-1&&i.right<=b.right+1};
  });
- expect(lane.position,route+' control uses reserved icon lane').toBe('absolute');
- expect(lane.inset,route+' icon matches right inset').toBeLessThan(1);
- expect(lane.center,route+' icon vertically centered').toBeLessThan(1);
- expect(lane.clear,route+' text stays clear of icon lane').toBe(true);
+ expect(inline.position,route+' control keeps the icon in the text flow').toBe('static');
+ expect(inline.inside,route+' icon stays inside the pill').toBe(true);
+ expect(inline.sameLine,route+' icon sits on the label\'s last line').toBe(true);
+ expect(inline.gap,route+' icon sits just after the last word').toBeGreaterThanOrEqual(3);
+ expect(inline.gap,route+' icon sits just after the last word').toBeLessThanOrEqual(13);
  }else{
  await expect(a.locator('.link-icon-word')).toHaveCount(1);expect(await a.locator('.link-icon-word').evaluate(e=>getComputedStyle(e).whiteSpace)).toBe('nowrap');
  }

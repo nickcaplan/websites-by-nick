@@ -134,31 +134,35 @@ body:not(.dark) .contact-form .whatsapp-icon{color:#25d366}
 /* Keep the centered desktop header identical across the preview pages. */
 @media(min-width:1101px){header.nav{max-width:1040px;padding-left:50px;padding-right:50px}}
 
-/* Link-action icons: right-edge lanes for controls, inline for prose. */
-.link-action-icon{display:inline-block;font-size:1.3em;margin-left:.35em;white-space:nowrap;line-height:1;vertical-align:baseline;text-decoration:none}
-.cta:has(>.link-action-icon),.footer-cta:has(>.link-action-icon),.go:has(>.link-action-icon){position:relative;gap:0;padding-right:calc(1.3em + 2rem)}
-.cta>.link-action-icon,.footer-cta>.link-action-icon,.go>.link-action-icon{position:absolute;right:1rem;top:50%;translate:0 -50%;margin:0}
-/* Nick (27 December 2026): on a pill with a fixed right-hand icon the label is
-   centred in the space between the left edge and the icon, so the gap on each
-   side of the label matches instead of the label being centred in the whole pill.
-   The left padding is that gap; the right padding is the gap plus the icon lane
-   (a 1em icon box inset 1rem). The arrow is 1.65em (motion.css), so the lane and
-   the gaps hold at every text size. */
-.cta:has(>.link-action-icon){padding-left:1rem;padding-right:calc(2rem + 1.65em);text-align:center}
-/* A fixed icon box keeps the lane identical whatever the arrow glyph's width. */
-.cta:has(>.link-action-icon)>.link-action-icon{text-align:center;width:1em}
-.contact-form .button{position:relative;padding-inline:calc(1.5em + 1.5rem)}
-.contact-form .button:has(.mail-icon){padding-left:1.5rem;padding-right:calc(1.5rem + 1.5em + 1rem)}
-.contact-form .button .mail-icon{position:absolute;right:1rem;top:50%;translate:0 -50%;width:1.5em;height:1.5em;margin:0}
-footer > .footer-cta.cta:has(>.link-action-icon){padding-left:1rem;padding-right:calc(2rem + 1.65em);gap:0;text-align:center}
+/* Link-action icons: after the words on every button, inline for prose.
+   Nick (27 December 2026): on every button or CTA the icon sits immediately
+   after the words - an 8px gap - and the icon and label centre together as one
+   group. The icon is always on the right and never wraps onto a line of its own.
+   List rows and cards that anchor an arrow at the far edge, plain text links,
+   icon-only controls and the cookie banner keep their own patterns. */
+.link-action-icon{display:inline-block;font-size:1.3em;margin-left:.5rem;white-space:nowrap;line-height:1;vertical-align:baseline;text-decoration:none}
+/* Inline flow, not flex: the label and its icon are one centred run of text, so
+   a wrapped label keeps the icon beside its last word instead of letting it
+   drift to the pill's right edge. */
+.cta:has(.link-action-icon),.footer-cta:has(.link-action-icon),.go:has(.link-action-icon){display:inline-block;padding-inline:1rem;text-align:center}
+.cta .link-action-icon,.footer-cta .link-action-icon,.go .link-action-icon{position:static;translate:none;width:auto;margin:0 0 0 .5rem}
+/* .cta span enlarges spans for the icon; the last-word wrapper must stay at label size. */
+.cta .link-icon-word,.footer-cta .link-icon-word,.go .link-icon-word{font-size:inherit;white-space:nowrap}
+footer > .footer-cta.cta > .link-icon-word,footer > .footer-cta.cta .link-icon-word{font-size:inherit}
+footer > .footer-cta.cta .link-action-icon{line-height:1;vertical-align:middle}
+.contact-form .button{padding-inline:calc(1.5em + 1.5rem)}
+.contact-form .button:has(.mail-icon){gap:.5rem;padding-inline:1.5rem;flex-wrap:nowrap}
+.contact-form .button .mail-icon{position:static;translate:none;width:1.5em;height:1.5em;margin:0 0 0 .5rem}
+/* The icon rides with its word, so an enlarged label can never strand it. */
+.contact-form .button .cta-end{white-space:nowrap}
+footer > .footer-cta.cta:has(.link-action-icon){gap:.5rem;padding-inline:1rem;text-align:center;flex-wrap:nowrap}
 .cta,.footer-cta,.card .go{min-height:44px;align-items:center}
 
 .link-icon-word{white-space:nowrap}
 /* Keep whole words in the submit label when phone text is enlarged. */
 @media(max-width:23rem){
 .contact-form .button{width:100%;padding-inline:calc(1.3em + 12px)}
-.contact-form .button:has(.mail-icon){padding-left:calc(1.3em + 12px);padding-right:calc(2.6em + 22px)}
-.contact-form .button .mail-icon{width:1.3em;height:1.3em;right:10px}
+.contact-form .button .mail-icon{width:1.3em;height:1.3em}
 .contact-form .button .cta-label,.contact-form .button .cta-end{overflow-wrap:normal;word-break:normal}
 }
 
