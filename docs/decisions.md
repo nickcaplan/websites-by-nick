@@ -101,3 +101,7 @@ Nick chose option A from the navigation review. On phones the four boxed page ch
 ## 1 November 2026: Phone page tabs stay pinned
 
 On phones the underlined tab row is sticky at the top while the rest of the header scrolls away. Pinning the whole header would take 128px, 15% of an 844px screen. The tab row alone takes 48px. The shell uses overflow clip on phones so sticky works. Desktop navigation is unchanged.
+
+## 27 December 2026: Button icons sit straight after the words
+
+Nick's rule for every site: on a button or CTA the icon sits immediately after the words, about 8px from the last one, and the icon and label centre together as one group. The icon is always on the right, drawn in the label's colour and weight, and it never wraps onto a line of its own, at any text size. This replaces the fixed right-hand icon lane from #157, which kept the icon at the pill's edge and centred the label in the space left over. List rows and cards that anchor an arrow at the far edge, plain text links, icon-only controls and the cookie banner keep their own patterns. `tests/e2e/public/pill-label-balance.spec.mjs` guards the gap and the centring, and `tests/e2e/public/button-icon-side.spec.mjs` guards the side the icon sits on.
