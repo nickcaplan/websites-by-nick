@@ -274,6 +274,11 @@
 .work .project-cmp .project-image{aspect-ratio:922 / 318.6}
 @media(max-width:600px){.work .project-cmp .project-image{aspect-ratio:336 / 185}}
 .work .project .shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+/* Friends of Ashley follows its own theme: the night captures sit in the same box, so the card height never changes. */
+.work .project-foa .foa-shot-night,.work .project-foa .foa-phone-night{display:none}
+.dark .work .project-foa .foa-shot-day,.dark .work .project-foa .foa-phone-day{display:none}
+.dark .work .project-foa .foa-shot-night{display:block}
+.dark .work .project-foa .foa-phone-night{display:block}
 .work .project-cmp .cmp-narrow{display:none}
 @media(max-width:600px){.work .project-cmp .cmp-wide{display:none}.work .project-cmp .cmp-narrow{display:block}}
 /* Light mode: the Samantha Fernando card shows her site in its own light theme on both screens. The light capture is laid over the hidden slice stage, so the card keeps the exact height it has in dark. The phone sits to the right so it clears the page name. */
@@ -387,8 +392,10 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           class="project project-foa"
           href="https://www.thefriendsofashley.org/"
           ><div class="project-image">
-            <img class="shot" loading="lazy" src="/assets/images/work/foa-newsletter-whole.webp" width="1280" height="800" alt="The Friends of Ashley website: the Christmas Round-up newsletter page" />
-            <img class="mock-phone" loading="lazy" src="/assets/images/work/foa-phone-390w.webp" width="390" height="844" alt="The Friends of Ashley website on a phone" />
+            <img class="shot foa-shot-day" loading="lazy" src="/assets/images/work/foa-newsletter-whole.webp" width="1280" height="800" alt="The Friends of Ashley website: the Christmas Round-up newsletter page" />
+            <img class="shot foa-shot-night" loading="lazy" src="/assets/images/work/foa-newsletter-whole-night.webp" width="1280" height="800" alt="The Friends of Ashley website: the Christmas Round-up newsletter page, in its night theme" />
+            <img class="mock-phone foa-phone-day" loading="lazy" src="/assets/images/work/foa-phone-390w.webp" width="390" height="844" alt="The Friends of Ashley website on a phone" />
+            <img class="mock-phone foa-phone-night" loading="lazy" src="/assets/images/work/foa-phone-night-390w.webp" width="390" height="844" alt="The Friends of Ashley website on a phone, in its night theme" />
           </div>
           <div class="project-title">
             <div>
