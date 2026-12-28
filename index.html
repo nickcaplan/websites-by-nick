@@ -265,13 +265,13 @@
 /* Phone views on every project card: the same treatment as the Samantha Fernando card. */
 .work .project .mock-phone{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #22312a;border-radius:10px;box-shadow:0 12px 28px #22312a40;background:#fff}
 .dark .work .project .mock-phone{border-color:#ffffff59;box-shadow:0 12px 28px #00000066}
-@media(max-width:900px){.work .project .mock-phone{height:78%;right:3%;top:auto;bottom:3.5%;transform:none;border-width:2px;border-radius:8px}
- .work .project-cmp .mock-phone{height:52%;right:2.5%;top:4%;bottom:auto}}
+@media(max-width:900px){.work .project .mock-phone{height:84%;right:3%;border-width:2px;border-radius:8px}}
 /* One whole image per project card: no slices, no scroll reveal. */
-.work .project-sam .project-image,.work .project-foa .project-image,.work .project-cmp .project-image{position:relative;overflow:hidden}
+.work .project-sam .project-image,.work .project-foa .project-image,.work .project-cmp .project-image,.work .project-portal .project-image{position:relative;overflow:hidden}
 .work .project-sam .project-image{aspect-ratio:922 / 577}
-.work .project-foa .project-image{aspect-ratio:922 / 574.8}
-.work .project-cmp .project-image{aspect-ratio:1280 / 713}
+.work .project-foa .project-image{aspect-ratio:922 / 577}
+.work .project-cmp .project-image{aspect-ratio:922 / 577}
+.work .project-portal .project-image{aspect-ratio:922 / 577}
 .work .project .shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 /* Friends of Ashley follows its own theme: the night captures sit in the same box, so the card height never changes. */
 .work .project-foa .foa-shot-night,.work .project-foa .foa-phone-night{display:none}
@@ -417,8 +417,8 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           target="_blank"
           rel="noreferrer"
           ><div class="project-image">
-            <img class="shot cmp-shot cmp-shot-night" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" width="1280" height="713" alt="Compass media planning app: a campaign brief with the media options it recommends" />
-            <img class="shot cmp-shot cmp-shot-day" loading="lazy" src="/assets/images/work/compass-plan-whole-light.webp" width="1280" height="713" alt="Compass media planning app: a campaign brief with the media options it recommends, in its light theme" />
+            <img class="shot cmp-shot cmp-shot-night" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" width="1280" height="801" alt="Compass media planning app: a campaign brief with the media options it recommends" />
+            <img class="shot cmp-shot cmp-shot-day" loading="lazy" src="/assets/images/work/compass-plan-whole-light.webp" width="1280" height="801" alt="Compass media planning app: a campaign brief with the media options it recommends, in its light theme" />
             <img class="mock-phone cmp-phone-night" loading="lazy" src="/assets/images/work/compass-phone-390w.webp" width="390" height="844" alt="Compass media planning app on a phone" />
             <img class="mock-phone cmp-phone-day" loading="lazy" src="/assets/images/work/compass-phone-light-390w.webp" width="390" height="844" alt="Compass media planning app on a phone, in its light theme" />
           </div>
@@ -433,8 +433,8 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
         >
         <a class="project project-portal" href="https://nickcaplan.github.io/colourstrings-portal-guide/" aria-labelledby="music-portal-title music-portal-guide">
           <div class="project-image">
-            <img class="portal-shot portal-shot-night" src="/assets/images/work/music-school-register-dark.webp" width="1090" height="631" alt="Music School Portal register with lesson dates, attendance and per-lesson actions" loading="lazy" decoding="async" />
-            <img class="portal-shot portal-shot-day" src="/assets/images/work/music-school-register.webp" width="1090" height="631" alt="Music School Portal register with lesson dates, attendance and per-lesson actions, in its light theme" loading="lazy" decoding="async" />
+            <img class="portal-shot portal-shot-night" src="/assets/images/work/music-school-register-dark.webp" width="1090" height="682" alt="Music School Portal register with lesson dates, attendance and per-lesson actions" loading="lazy" decoding="async" />
+            <img class="portal-shot portal-shot-day" src="/assets/images/work/music-school-register.webp" width="1090" height="682" alt="Music School Portal register with lesson dates, attendance and per-lesson actions, in its light theme" loading="lazy" decoding="async" />
             <img class="mock-phone portal-phone-night" loading="lazy" src="/assets/images/work/portal-phone-390w.webp" width="390" height="844" alt="The Music School Portal on a phone" />
             <img class="mock-phone portal-phone-day" loading="lazy" src="/assets/images/work/portal-phone-light-390w.webp" width="390" height="844" alt="The Music School Portal on a phone, in its light theme" />
           </div>
