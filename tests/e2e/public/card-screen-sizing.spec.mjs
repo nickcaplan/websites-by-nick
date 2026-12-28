@@ -10,7 +10,7 @@ const CARDS=[['sam','.project-sam'],['foa','.project-foa'],['cmp','.project-cmp'
 const WIDTHS=[320,390,768,1024,1440];
 const THEMES=['dark','light'];
 const FRAME_TOLERANCE=1; // px between cards
-const PICTURE_TOLERANCE=2; // px between a picture and its own frame, for rounding
+const PICTURE_TOLERANCE=1.2; // px between a picture and its own content box, for layout rounding
 const INSET_TOLERANCE=0.005; // share of the frame width
 
 const measure=(cards)=>{
@@ -19,13 +19,16 @@ const measure=(cards)=>{
   const card=document.querySelector(selector);
   const frameEl=card.querySelector('.project-image');
   const frame=frameEl.getBoundingClientRect();
+  const cs=getComputedStyle(frameEl);
+  const bx=(side)=>parseFloat(cs['border'+side+'Width'])||0;
+  const content={w:frame.width-bx('Left')-bx('Right'),h:frame.height-bx('Top')-bx('Bottom')};
   const shown=[...card.querySelectorAll('.project-image img')].filter(e=>getComputedStyle(e).display!=='none');
   const desk=shown.filter(e=>!/phone/.test(e.className)).pop();
   const phone=shown.filter(e=>/phone/.test(e.className)).pop();
   const d=desk.getBoundingClientRect();
   const ph=phone?phone.getBoundingClientRect():null;
   out[name]={
-   frame:{w:frame.width,h:frame.height,cw:frameEl.clientWidth,ch:frameEl.clientHeight},
+   frame:{w:frame.width,h:frame.height,cw:content.w,ch:content.h},
    desk:{w:d.width,h:d.height},
    phone:ph?{w:ph.width,h:ph.height,right:frame.right-ph.right,top:ph.top-frame.top}:null,
   };
