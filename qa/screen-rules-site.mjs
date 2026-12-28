@@ -2,11 +2,14 @@
 // Runs the shared screen checks (qa/screen-rules.mjs) against the site served
 // from the repository root, over the routes given. No network, no writes.
 //
-//   node qa/screen-rules-site.mjs --routes /,/whats-on/,/contact/
-//   node qa/screen-rules-site.mjs --root dist --fail-on error
+//   node qa/screen-rules-site.mjs --routes /,/about/
+//   node qa/screen-rules-site.mjs --root dist --same-site https://example.org
 //
 // Exit codes follow screen-rules.mjs: 0 nothing at or above the threshold,
 // 1 findings, 2 the run could not happen. A 2 is a finding, never a pass.
+//
+// Importing this file does nothing: the command line runs only when it is the
+// entry point, so tests can import serveDist and ROUTES safely.
 
 import http from 'node:http';
 import fs from 'node:fs';
@@ -15,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { audit } from './screen-rules.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+
+export const ROUTES = ['/', '/about/', '/contact/', '/pricing/', '/charity/', '/chess-clock/', '/kumar-co/', '/ozo-cafe/'];
 
 export function serveDist(root, port = 0, { basePath = '' } = {}) {
   const prefix = basePath.replace(/\/$/, '');
@@ -27,8 +32,8 @@ export function serveDist(root, port = 0, { basePath = '' } = {}) {
   };
   const server = http.createServer((request, response) => {
     let pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
-    // A build made for a project path (GitHub Pages /foa-website/) keeps that
-    // prefix in every link, so strip it here rather than auditing unstyled HTML.
+    // A build made for a project path (GitHub Pages /site-name/) keeps that
+    // prefix in every link, so strip it here rather than serving nothing.
     if (prefix && (pathname === prefix || pathname.startsWith(`${prefix}/`))) {
       pathname = pathname.slice(prefix.length) || '/';
     }
@@ -56,64 +61,63 @@ export function serveDist(root, port = 0, { basePath = '' } = {}) {
   });
 }
 
-export const ROUTES = ['/', '/about/', '/contact/', '/pricing/', '/charity/', '/chess-clock/', '/kumar-co/', '/ozo-cafe/'];
+async function main() {
+  const args = process.argv.slice(2);
+  const option = (name, fallback) => {
+    const at = args.indexOf(`--${name}`);
+    return at === -1 ? fallback : args[at + 1];
+  };
+
+  const root = path.resolve(here, '..', option('root', '.'));
+  const PORT = Number(process.env.PORT || 4321);
+  const routes = (option('routes', ROUTES.join(','))).split(',').map((s) => s.trim()).filter(Boolean);
+  const widths = [];
+  for (let i = 0; i < args.length; i += 1) if (args[i] === '--width') widths.push(Number(args[i + 1]));
+  if (!widths.length) widths.push(390, 1440);
+  const failOn = option('fail-on', 'error');
+  const sameSite = [];
+  for (let i = 0; i < args.length; i += 1) if (args[i] === '--same-site') sameSite.push(args[i + 1]);
+  if (process.env.SAME_SITE) sameSite.push(process.env.SAME_SITE);
+
+  if (!fs.existsSync(root)) {
+    console.error(`screen-rules: nothing to serve at ${root}.`);
+    process.exit(2);
+  }
+
+  const server = await serveDist(root, PORT, { basePath: process.env.BASE_PATH || '' });
+  let result;
+  try {
+    result = await audit({
+      base: `http://127.0.0.1:${PORT}`,
+      routes,
+      widths,
+      executable: process.env.SCREEN_RULES_BROWSER_PATH || undefined,
+      sameSite,
+    });
+  } catch (error) {
+    console.error(`screen-rules: the run could not happen: ${error.message}`);
+    server.close();
+    process.exit(2);
+  }
+  server.close();
+
+  const threshold = { error: ['error'], advisory: ['error', 'advisory'], never: [] }[failOn];
+  if (!threshold) {
+    console.error(`screen-rules: unknown --fail-on ${failOn}`);
+    process.exit(2);
+  }
+
+  console.log(`screen-rules: ${routes.length} route(s) at ${widths.join(' and ')}px, ${result.findings.length} finding(s)`);
+  for (const finding of result.findings) {
+    console.log(`  ${finding.severity === 'error' ? 'FAIL' : 'note'} rule ${finding.rule} ${finding.check} ${finding.route} @${finding.width}: ${finding.message}`);
+  }
+  const failing = result.findings.filter((f) => threshold.includes(f.severity));
+  if (failing.length) {
+    console.log(`screen-rules: ${failing.length} finding(s) at or above ${failOn}`);
+    process.exit(1);
+  }
+  console.log('screen-rules: passed');
+}
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-const args = isCli ? process.argv.slice(2) : [];
-const option = (name, fallback) => {
-  const at = args.indexOf(`--${name}`);
-  return at === -1 ? fallback : args[at + 1];
-};
-
-const root = path.resolve(here, '..', option('root', '.'));
-const PORT = Number(process.env.PORT || 4321);
-const routes = (option('routes', '/')).split(',').map((s) => s.trim()).filter(Boolean);
-const widths = [];
-for (let i = 0; i < args.length; i += 1) if (args[i] === '--width') widths.push(Number(args[i + 1]));
-if (!widths.length) widths.push(390, 1440);
-const failOn = option('fail-on', 'error');
-const sameSite = [];
-for (let i = 0; i < args.length; i += 1) {
-  if (args[i] === '--same-site') sameSite.push(args[i + 1]);
-}
-if (process.env.SAME_SITE) sameSite.push(process.env.SAME_SITE);
-
-if (!fs.existsSync(root)) {
-  console.error(`screen-rules: no built site at ${root}. Run the build first.`);
-  process.exit(2);
-}
-
-const server = await serveDist(root, PORT, { basePath: process.env.BASE_PATH || '' });
-
-let result;
-try {
-  result = await audit({
-    base: `http://127.0.0.1:${PORT}`,
-    routes,
-    widths,
-    executable: process.env.SCREEN_RULES_BROWSER_PATH || undefined,
-    sameSite,
-  });
-} catch (error) {
-  console.error(`screen-rules: the run could not happen: ${error.message}`);
-  server.close();
-  process.exit(2);
-}
-server.close();
-
-const threshold = { error: ['error'], advisory: ['error', 'advisory'], never: [] }[failOn];
-if (!threshold) {
-  console.error(`screen-rules: unknown --fail-on ${failOn}`);
-  process.exit(2);
-}
-
-console.log(`screen-rules: ${routes.length} route(s) at ${widths.join(' and ')}px, ${result.findings.length} finding(s)`);
-for (const finding of result.findings) {
-  console.log(`  ${finding.severity === 'error' ? 'FAIL' : 'note'} rule ${finding.rule} ${finding.check} ${finding.route} @${finding.width}: ${finding.message}`);
-}
-const failing = result.findings.filter((f) => threshold.includes(f.severity));
-if (failing.length) {
-  console.log(`screen-rules: ${failing.length} finding(s) at or above ${failOn}`);
-  process.exit(1);
-}
-console.log('screen-rules: passed');
+if (isCli) await main();
