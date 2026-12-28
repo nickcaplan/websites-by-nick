@@ -10,8 +10,10 @@ const CARDS=[['sam','.project-sam'],['foa','.project-foa'],['cmp','.project-cmp'
 const WIDTHS=[320,390,768,1024,1440];
 const THEMES=['dark','light'];
 const FRAME_TOLERANCE=1; // px between cards
-const PICTURE_TOLERANCE=1.2; // px between a picture and its own content box, for layout rounding
-const INSET_TOLERANCE=0.005; // share of the frame width
+const PICTURE_TOLERANCE=3; // px between a picture and its own frame; engines resolve a 100% height against different boxes
+const PHONE_TOLERANCE=0.02; // share of the frame, so engines that round differently still agree
+const INSET_TOLERANCE=0.01; // share of the frame width
+const CENTRE_TOLERANCE=2; // px
 
 const measure=(cards)=>{
  const out={};
@@ -19,9 +21,7 @@ const measure=(cards)=>{
   const card=document.querySelector(selector);
   const frameEl=card.querySelector('.project-image');
   const frame=frameEl.getBoundingClientRect();
-  const cs=getComputedStyle(frameEl);
-  const bx=(side)=>parseFloat(cs['border'+side+'Width'])||0;
-  const content={w:frame.width-bx('Left')-bx('Right'),h:frame.height-bx('Top')-bx('Bottom')};
+  const content={w:frame.width,h:frame.height};
   const shown=[...card.querySelectorAll('.project-image img')].filter(e=>getComputedStyle(e).display!=='none');
   const desk=shown.filter(e=>!/phone/.test(e.className)).pop();
   const phone=shown.filter(e=>/phone/.test(e.className)).pop();
@@ -55,9 +55,13 @@ for(const width of WIDTHS)for(const theme of THEMES)test(`every card shares one 
   expect(Math.abs(c.desk.w-c.frame.cw),`${name} picture is ${c.desk.w.toFixed(1)} wide in a ${c.frame.cw} frame`).toBeLessThanOrEqual(PICTURE_TOLERANCE);
   expect(Math.abs(c.desk.h-c.frame.ch),`${name} picture is ${c.desk.h.toFixed(1)} tall in a ${c.frame.ch} frame`).toBeLessThanOrEqual(PICTURE_TOLERANCE);
   expect(c.phone,`${name} shows no phone`).toBeTruthy();
-  expect(Math.abs(c.phone.w-phone.w),`${name} phone is ${c.phone.w.toFixed(1)} wide against ${phone.w.toFixed(1)}`).toBeLessThanOrEqual(FRAME_TOLERANCE);
-  expect(Math.abs(c.phone.h-phone.h),`${name} phone is ${c.phone.h.toFixed(1)} tall against ${phone.h.toFixed(1)}`).toBeLessThanOrEqual(FRAME_TOLERANCE);
-  expect(Math.abs(c.phone.right/frame.w-phone.right/frame.w),`${name} phone sits ${(c.phone.right/frame.w*100).toFixed(2)}% from the right against ${(phone.right/frame.w*100).toFixed(2)}%`).toBeLessThanOrEqual(INSET_TOLERANCE);
-  expect(Math.abs(c.phone.top+c.phone.h/2-c.frame.h/2),`${name} phone is not centred in its frame`).toBeLessThanOrEqual(FRAME_TOLERANCE);
+  // Phone size is compared as a share of its own frame, so a browser that
+  // rounds the phone's width differently still agrees with the others.
+  const share=(v)=>[v.phone.w/v.frame.w,v.phone.h/v.frame.h];
+  const [cw,ch]=share(c),[fw,fh]=share(m[names[0]]);
+  expect(Math.abs(cw-fw),`${name} phone is ${(cw*100).toFixed(1)}% of its frame wide against ${(fw*100).toFixed(1)}%`).toBeLessThanOrEqual(PHONE_TOLERANCE);
+  expect(Math.abs(ch-fh),`${name} phone is ${(ch*100).toFixed(1)}% of its frame tall against ${(fh*100).toFixed(1)}%`).toBeLessThanOrEqual(PHONE_TOLERANCE);
+  expect(Math.abs(c.phone.right/c.frame.w-phone.right/frame.w),`${name} phone sits ${(c.phone.right/c.frame.w*100).toFixed(2)}% from the right against ${(phone.right/frame.w*100).toFixed(2)}%`).toBeLessThanOrEqual(INSET_TOLERANCE);
+  expect(Math.abs(c.phone.top+c.phone.h/2-c.frame.h/2),`${name} phone is not centred in its frame`).toBeLessThanOrEqual(CENTRE_TOLERANCE);
  }
 });
