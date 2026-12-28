@@ -271,20 +271,17 @@
 .work .project-sam .project-image,.work .project-foa .project-image,.work .project-cmp .project-image{position:relative;overflow:hidden}
 .work .project-sam .project-image{aspect-ratio:922 / 577}
 .work .project-foa .project-image{aspect-ratio:922 / 574.8}
-.work .project-cmp .project-image{aspect-ratio:922 / 318.6}
-@media(max-width:600px){.work .project-cmp .project-image{aspect-ratio:336 / 185}}
+.work .project-cmp .project-image{aspect-ratio:1280 / 713}
 .work .project .shot{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 /* Friends of Ashley follows its own theme: the night captures sit in the same box, so the card height never changes. */
 .work .project-foa .foa-shot-night,.work .project-foa .foa-phone-night{display:none}
 .dark .work .project-foa .foa-shot-day,.dark .work .project-foa .foa-phone-day{display:none}
 .dark .work .project-foa .foa-shot-night{display:block}
 .dark .work .project-foa .foa-phone-night{display:block}
-/* Compass follows its own theme too: the light captures sit in the same box as the dark ones, so the card height never changes. */
-.work .project-cmp .cmp-wide-day,.work .project-cmp .cmp-narrow-day,.work .project-cmp .cmp-phone-day{display:none}
-.work .project-cmp .cmp-narrow-day,.work .project-cmp .cmp-narrow-night{display:none}
-body:not(.dark) .work .project-cmp .cmp-wide-night,body:not(.dark) .work .project-cmp .cmp-narrow-night,body:not(.dark) .work .project-cmp .cmp-phone-night{display:none}
-body:not(.dark) .work .project-cmp .cmp-wide-day,body:not(.dark) .work .project-cmp .cmp-phone-day{display:block}
-@media(max-width:600px){.work .project-cmp .cmp-wide-day,.work .project-cmp .cmp-wide-night{display:none}body:not(.dark) .work .project-cmp .cmp-wide-day{display:none}.work .project-cmp .cmp-narrow-night{display:block}body:not(.dark) .work .project-cmp .cmp-narrow-day{display:block}body:not(.dark) .work .project-cmp .cmp-narrow-night{display:none}}
+/* Compass follows its own theme: one whole screen plus the phone, the same box and height in both themes. */
+.work .project-cmp .cmp-shot-day,.work .project-cmp .cmp-phone-day{display:none}
+body:not(.dark) .work .project-cmp .cmp-shot-night,body:not(.dark) .work .project-cmp .cmp-phone-night{display:none}
+body:not(.dark) .work .project-cmp .cmp-shot-day,body:not(.dark) .work .project-cmp .cmp-phone-day{display:block}
 /* Light mode: the Samantha Fernando card shows her site in its own light theme on both screens. The light capture is laid over the hidden slice stage, so the card keeps the exact height it has in dark. The phone sits to the right so it clears the page name. */
 .work .project-sam .sam-shot,.work .project-sam .sam-phone,.work .project-sam .sam-phone-dark{display:none}
 .dark .work .project-sam .sam-phone-dark{display:block;position:absolute;right:4%;top:50%;transform:translateY(-50%);height:86%;width:auto;max-width:32%;z-index:3;border:3px solid #ffffff59;border-radius:10px;box-shadow:0 12px 28px #00000066;background:#111}
@@ -416,10 +413,8 @@ body:not(.dark) .work .project-sam .sam-phone{display:block;position:absolute;ri
           target="_blank"
           rel="noreferrer"
           ><div class="project-image">
-            <img class="shot cmp-wide cmp-wide-night" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" width="1280" height="444" alt="Compass media planning app: a recommended media plan with budget and reach figures" />
-            <img class="shot cmp-wide cmp-wide-day" loading="lazy" src="/assets/images/work/compass-plan-whole-light.webp" width="1280" height="444" alt="Compass media planning app: a recommended media plan with budget and reach figures, in its light theme" />
-            <img class="shot cmp-narrow cmp-narrow-night" loading="lazy" src="/assets/images/work/compass-plan-whole-390w.webp" width="900" height="498" alt="Compass media planning app: a recommended media plan with budget and reach figures" />
-            <img class="shot cmp-narrow cmp-narrow-day" loading="lazy" src="/assets/images/work/compass-plan-whole-390w-light.webp" width="900" height="498" alt="Compass media planning app: a recommended media plan with budget and reach figures, in its light theme" />
+            <img class="shot cmp-shot cmp-shot-night" loading="lazy" src="/assets/images/work/compass-plan-whole.webp" width="1280" height="713" alt="Compass media planning app: a campaign brief with the media options it recommends" />
+            <img class="shot cmp-shot cmp-shot-day" loading="lazy" src="/assets/images/work/compass-plan-whole-light.webp" width="1280" height="713" alt="Compass media planning app: a campaign brief with the media options it recommends, in its light theme" />
             <img class="mock-phone cmp-phone-night" loading="lazy" src="/assets/images/work/compass-phone-390w.webp" width="390" height="844" alt="Compass media planning app on a phone" />
             <img class="mock-phone cmp-phone-day" loading="lazy" src="/assets/images/work/compass-phone-light-390w.webp" width="390" height="844" alt="Compass media planning app on a phone, in its light theme" />
           </div>
