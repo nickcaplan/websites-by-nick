@@ -167,7 +167,8 @@ function collect() {
       label,
       classes: typeof el.className === 'string' ? el.className : '',
       decoration: getComputedStyle(el).textDecorationLine,
-      ariaExpanded: el.getAttribute('aria-expanded'),
+      ariaExpanded: el.getAttribute('aria-expanded') ?? (el.tagName === 'SUMMARY' && el.closest('details') ? String(el.closest('details').open) : null),
+      ariaHasPopup: el.getAttribute('aria-haspopup') || '',
       href: el.getAttribute('href') || '',
       target: el.getAttribute('target') || '',
       type: el.getAttribute('type') || '',
@@ -373,7 +374,13 @@ async function interactionFindings(page, name, browserPage) {
   const add = (message, item) => out.push({ check: name, rule: CHECKS[name].rule, severity: CHECKS[name].severity, route: page.route, width: page.width, message, ...item });
 
   if (name === 'filter-shift') {
-    const triggers = page.data.controls.filter((c) => c.ariaExpanded === 'false' && c.tag === 'button' && !c.href).slice(0, 3);
+    const triggers = page.data.controls.filter((c) => {
+      if (c.ariaExpanded !== 'false' || !['button', 'summary'].includes(c.tag) || c.href) return false;
+      const identity = `${c.path} ${c.label} ${c.classes}`;
+      const namedFilterOrMenu = /\b(?:filters?|menus?|dropdowns?)\b/i.test(identity);
+      const hasPopup = c.ariaHasPopup && c.ariaHasPopup !== 'false';
+      return namedFilterOrMenu || hasPopup;
+    }).slice(0, 3);
     // Wait for the page to stop moving before marking anything. A heading that
     // is still settling would otherwise be marked mid-reflow and its own
     // reflow reported as a shift caused by the click.
