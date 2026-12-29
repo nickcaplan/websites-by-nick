@@ -13,6 +13,12 @@
       button.hidden = true;
       button.style.display = 'none';
     });
+    // The privacy notice explains how to use that control, so its instructions
+    // go with it: a preview has no choice to make.
+    document.querySelectorAll('[data-preview-hide]').forEach(function (element) {
+      element.hidden = true;
+      element.style.display = 'none';
+    });
     return;
   }
   var storageKey = 'websites-by-nick-cookie-preferences';
