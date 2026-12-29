@@ -45,19 +45,19 @@
   @media (max-width:900px){
     .site-header .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:8px 16px}
     .brand img{height:58px}
-    .nav{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0}
-    .nav a{padding:0 4px;font-size:14px;white-space:nowrap;justify-content:flex-start}
+    .nav{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+    .nav a{padding:0 2px;font-size:13.5px;white-space:nowrap;justify-content:center;min-width:0}
     .nav .call{grid-column:1/-1;margin:8px 0 0;justify-content:center;font-size:15px}
   }
 
   .hero{padding:clamp(36px,5vw,68px) 0 clamp(34px,5vw,56px);background:linear-gradient(180deg,#f2f6ec 0%,var(--paper) 100%)}
-  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,4vw,52px);align-items:center}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(26px,4vw,52px);align-items:center}
   .hero h1{font-size:clamp(38px,5.9vw,66px);letter-spacing:-.028em}
   .hero h1 em{font-style:normal;color:var(--green-deep)}
   .lede{font-size:clamp(18px,2.05vw,21px);color:var(--ink-soft);margin:20px 0 0;max-width:33em}
   .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;transition:transform .15s ease,background .15s ease,color .15s ease}
-  .btn:hover{transform:translateY(-1px)}
+  .btn:hover{transform:none}
   .btn-primary{background:var(--green);color:#14260a}
   .btn-primary:hover{background:#9bd44f}
   .btn-ghost{border-color:var(--navy);color:var(--navy)}
@@ -69,7 +69,7 @@
   .chip{position:absolute;left:16px;bottom:16px;background:rgba(11,36,64,.92);color:#fff;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:600;backdrop-filter:blur(4px)}
   .chip b{color:var(--green)}
   @media (max-width:900px){
-    .hero-grid{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
     .figure img{aspect-ratio:16/10}
   }
 
@@ -84,8 +84,8 @@
   .section-head p{color:var(--ink-soft);margin:14px 0 0;font-size:19px}
   .alt{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .cols.three{grid-template-columns:repeat(3,1fr)}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  .cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
   .alt .card{background:var(--paper)}
   .card h3{font-size:22px;margin-bottom:8px}
@@ -93,28 +93,28 @@
   .card p:last-child{margin-bottom:0}
   .card .hours{font-size:17px;color:var(--ink);margin:0 0 6px}
   .card .tag{display:inline-block;background:var(--green-soft);color:var(--green-deep);font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px}
-  @media (max-width:900px){.cols,.cols.three{grid-template-columns:1fr}}
+  @media (max-width:900px){.cols,.cols.three{grid-template-columns:minmax(0,1fr)}}
 
-  .take{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;margin:0;padding:0;list-style:none}
+  .take{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none}
   .take li{position:relative;padding-left:32px;font-size:17px}
   .take li::before{content:"";position:absolute;left:0;top:.5em;width:16px;height:16px;border-radius:4px;background:var(--green-soft);box-shadow:inset 0 0 0 2px var(--green-deep)}
   @media (max-width:760px){.take{grid-template-columns:1fr 1fr}}
   @media (max-width:480px){.take{grid-template-columns:1fr}}
   .note{font-size:16px;color:var(--ink-soft);margin:22px 0 0;padding-left:18px;border-left:4px solid var(--green)}
 
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,44px);align-items:center}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);align-items:center}
   .split img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;box-shadow:var(--shadow)}
-  @media (max-width:900px){.split{grid-template-columns:1fr}}
+  @media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
 
   .impact{background:var(--navy-deep);color:#d7e3ef}
   .impact h2{color:#fff;font-size:clamp(28px,3.6vw,40px)}
   .impact .section-head p{color:#b6c9db}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
   .stat{border-top:3px solid var(--green);padding-top:16px}
   .stat b{display:block;font-size:clamp(32px,4.2vw,48px);line-height:1;color:#fff;letter-spacing:-.02em}
   .stat span{display:block;margin-top:10px;color:#b6c9db;font-size:16px;line-height:1.4}
   .impact .source{margin:26px 0 0;font-size:14px;color:#93a9bf}
-  @media (max-width:800px){.stats{grid-template-columns:1fr;gap:18px}}
+  @media (max-width:800px){.stats{grid-template-columns:minmax(0,1fr);gap:18px}}
 
   .panel{background:var(--navy);color:#dce7f2;border-radius:22px;padding:clamp(26px,3.4vw,36px)}
   .panel h3{color:#fff;font-size:23px;margin-bottom:10px}
@@ -129,7 +129,7 @@
   footer{background:var(--navy-deep);color:#b9cadd;padding:clamp(38px,5vw,58px) 0 32px;font-size:15px}
   .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
   footer h4{color:#fff;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
-  footer a{color:#e4ecf4}
+  footer a{color:#e4ecf4;overflow-wrap:anywhere}
   footer p{margin:0 0 10px}
   .foot-bottom{margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;font-size:14px;color:#8fa6bc}
   @media (max-width:800px){.foot-grid{grid-template-columns:1fr}}
@@ -137,6 +137,18 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .btn:hover{transform:none}
+  }
+
+  /* icons, arrows and stable controls */
+  .ic{width:1em;height:1em;flex:0 0 auto;vertical-align:-.12em;margin-right:.45em}
+  .arw{margin-left:.5em;font-weight:700;line-height:1}
+  .btn{transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .btn:hover{transform:none}
+  a.icon{display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
+  a.icon:hover{text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:420px){
+    .nav{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2px}
+    .nav a{font-size:14px}
   }
 </style>
 </head>
@@ -164,8 +176,8 @@
         <h1>Good furniture.<br><em>Second chances.</em></h1>
         <p class="lede">We collect furniture and electricals that Woking no longer needs, check and refurbish them, and pass them on at prices that keep homes furnished and waste out of landfill.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#donate">Arrange a collection</a>
-          <a class="btn btn-ghost" href="#stores">Visit our stores</a>
+          <a class="btn btn-primary" href="#donate">Arrange a collection <span class="arw" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#stores">Visit our stores <span class="arw" aria-hidden="true">→</span></a>
         </div>
         <p class="hero-note">Two stores in Woking · <strong>Free collections</strong> Monday to Thursday</p>
       </div>
@@ -252,7 +264,7 @@
           <h3>North Road</h3>
           <p class="hours"><strong>Monday to Saturday, 10am to 4pm</strong><br>Closed on bank holidays</p>
           <p>27 North Road, Woking GU21 5DT<br>Ten minutes' walk from Woking station.</p>
-          <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Woking+Community+Furniture+Project+27+North+Road+Woking+GU21+5DT">Open in Google Maps</a></p>
+          <p><a class="icon" href="https://www.google.com/maps/search/?api=1&amp;query=Woking+Community+Furniture+Project+27+North+Road+Woking+GU21+5DT"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Open in Google Maps</a></p>
         </article>
         <article class="card">
           <h3>Chapel Street</h3>
@@ -266,7 +278,7 @@
         <div>
           <h3 style="font-size:26px;margin-bottom:10px">Can't get to us?</h3>
           <p style="color:var(--ink-soft);margin:0 0 14px">Everything from antique furniture to smart TVs also goes on our eBay store, with new listings added each week. Buying second-hand from us saves you money and keeps good things in use.</p>
-          <a class="btn btn-ghost" href="https://www.ebay.co.uk/str/wokingcommunityfurniture">Browse the eBay store</a>
+          <a class="btn btn-ghost" href="https://www.ebay.co.uk/str/wokingcommunityfurniture">Browse the eBay store <span class="arw" aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -281,8 +293,8 @@
           <p style="color:var(--ink-soft);font-size:19px;margin:14px 0 18px">If you are on benefits or a very low income, a referral can take up to <strong>50% off furniture</strong> and <strong>10% off electricals</strong>, with the discount valid for a year.</p>
           <p style="color:var(--ink-soft);font-size:19px;margin:0">Referrals can come from a social worker, doctor, community health visitor, housing association, the borough council or Citizens Advice. If you are a support worker, download the referral form, fill it in for your client and email it back to us.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="mailto:wokingcfp@gmail.com?subject=Referral%20enquiry">Ask about a referral</a>
-            <a class="btn btn-ghost" href="tel:+441483750005">01483 750005</a>
+            <a class="btn btn-primary" href="mailto:wokingcfp@gmail.com?subject=Referral%20enquiry">Ask about a referral <span class="arw" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="tel:+441483750005">01483 750005 <span class="arw" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div class="panel">
@@ -293,7 +305,7 @@
             <li>Electricals tested before they are sold</li>
             <li>Delivery from both stores, Monday to Thursday</li>
           </ul>
-          <a class="btn btn-primary" href="mailto:wokingcfp@gmail.com?subject=Delivery%20enquiry">Ask about delivery</a>
+          <a class="btn btn-primary" href="mailto:wokingcfp@gmail.com?subject=Delivery%20enquiry">Ask about delivery <span class="arw" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -308,7 +320,7 @@
           <h2 style="font-size:clamp(29px,4vw,42px)">Learn something. Give something back.</h2>
           <p style="color:var(--ink-soft);font-size:19px;margin:14px 0 18px">Volunteers are a vital part of the project. Help in the shop, with admin, restoring furniture, or out on the van as a porter. It is also a route back into work for people who have been out of it for a while.</p>
           <p style="color:var(--ink-soft);font-size:19px;margin:0 0 22px">No experience needed. Ring the Project Director and have a chat.</p>
-          <a class="btn btn-primary" href="tel:+441483750005">01483 750005</a>
+          <a class="btn btn-primary" href="tel:+441483750005">01483 750005 <span class="arw" aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -325,11 +337,11 @@
       <div>
         <h4>Find us</h4>
         <p>27 North Road, Woking GU21 5DT<br>3-4 Chapel Street, Woking GU21 6BY</p>
-        <p><a href="tel:+441483750005">01483 750005</a></p>
+        <p><a class="icon" href="tel:+441483750005"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.6 3h3l1.5 4.5-2 1.4a12 12 0 0 0 6 6l1.4-2L21 14.4v3a2.6 2.6 0 0 1-2.9 2.6A17 17 0 0 1 4 6a2.6 2.6 0 0 1 2.6-3Z"/></svg>01483 750005</a></p>
       </div>
       <div>
         <h4>Contact</h4>
-        <p><a href="mailto:wokingcfp@gmail.com">wokingcfp@gmail.com</a></p>
+        <p><a class="icon" href="mailto:wokingcfp@gmail.com"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>wokingcfp@gmail.com</a></p>
         <p>Registered charity 1059139<br>Company 03254585</p>
       </div>
     </div>
