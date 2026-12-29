@@ -46,9 +46,10 @@ test('a preview host hides the Cookie preferences control and the copy that poin
   const control = page.locator('[data-cookie-preferences]');
   await expect(control).toHaveCount(1);
   await expect(control).toBeHidden();
+  // The whole Cookie settings block goes: heading, intro, control and fallback.
+  await expect(page.locator('#cookie-settings')).toBeHidden();
   const instructions = page.locator('[data-preview-hide]');
-  await expect(instructions).toHaveCount(1);
-  await expect(instructions).toBeHidden();
+  await expect(instructions.first()).toBeHidden();
   // innerText, not textContent: hidden copy must be absent from what a reader sees.
   expect(await page.locator('section.privacy-details').innerText()).not.toContain('use Cookie preferences');
 });
@@ -59,7 +60,7 @@ test('the live site still asks, and keeps the copy that points at the control', 
   expect(await page.evaluate(() => document.documentElement.dataset.previewHost)).toBeUndefined();
   await expect(page.locator('[data-cookie-choice="analytics"]')).toBeVisible();
   await expect(page.locator('[data-cookie-preferences]')).toBeVisible();
-  await expect(page.locator('[data-preview-hide]')).toBeVisible();
+  await expect(page.locator('#cookie-settings')).toBeVisible();
   expect(await page.locator('section.privacy-details').innerText()).toContain('use Cookie preferences');
   expect(requests).toEqual([]);
 });
