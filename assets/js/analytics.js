@@ -1,8 +1,20 @@
 /* Optional GA4, inspired by FOA: no Google connection before explicit consent.
    Use this site's own GA4 web-stream ID, never another site's property.
-   Preview/local hosts keep the consent UI but never load production analytics. */
+   Preview hosts run as if analytics had been declined: no prompt, no tag and
+   nothing stored. The live site keeps its prompt. */
 (function () {
   'use strict';
+  /* A preview build is for review, not measurement. Cloudflare Pages, Netlify
+     and Render previews each sit on their own hostname, so the host decides. */
+  var isPreviewHost = /(^|\.)(pages\.dev|netlify\.app|onrender\.com)$/.test(location.hostname.toLowerCase());
+  if (isPreviewHost) {
+    document.documentElement.dataset.previewHost = 'true';
+    document.querySelectorAll('[data-cookie-preferences]').forEach(function (button) {
+      button.hidden = true;
+      button.style.display = 'none';
+    });
+    return;
+  }
   var storageKey = 'websites-by-nick-cookie-preferences';
   var script = document.currentScript;
   var measurementId = script && script.dataset.measurementId;

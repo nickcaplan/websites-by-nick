@@ -1,5 +1,9 @@
 # Decisions
 
+## 29 December 2026: Preview builds never ask for analytics consent
+
+On a preview host (Cloudflare Pages, Netlify and Render previews) the site behaves as if analytics had been declined: the consent panel is never built, no GA4 tag is loaded, nothing is stored and the Cookie preferences control on the privacy page is hidden. The live site keeps its prompt and its consent behaviour unchanged. `assets/js/analytics.js` decides from the hostname, and `tests/e2e/preview-consent.spec.mjs` covers a preview host and the live one, so reviewing a preview is not interrupted by a consent question and preview traffic never reaches the live analytics property.
+
 ## 27 December 2026: An llms.txt index of the public pages
 
 The site publishes `llms.txt`: a plain-text index of the public pages for language models and other automated readers. It lists the seven pages in the sitemap and nothing else. Case studies, the prospect index, the chess clock and the retired concept pages all carry `noindex` and stay out, so the file never advertises a page the site asks search engines to ignore. `tests/llms-txt.test.mjs` keeps the list equal to the sitemap and fails if a noindex page is added. `scripts/prepare-cloudflare-deploy.mjs` publishes it, and `scripts/check-public-deployment.mjs` now checks it is served as `text/plain` at the site root.
