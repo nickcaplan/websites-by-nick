@@ -30,20 +30,60 @@ export function serveDist(root, port = 0, { basePath = '' } = {}) {
     '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.txt': 'text/plain',
     '.xml': 'application/xml', '.ics': 'text/calendar',
   };
+  // Resolve a request path to a regular file inside root, or null. realpath
+  // resolves symlinks as well as "..", so a link under the repository that
+  // points outside it is refused; the boundary is compared against root plus a
+  // separator, so a sibling whose name starts the same way cannot be reached.
+  let rootReal;
+  try {
+    rootReal = fs.realpathSync(path.resolve(root));
+  } catch {
+    rootReal = path.resolve(root);
+  }
+  const inside = (candidate) => {
+    let real;
+    try {
+      real = fs.realpathSync(candidate);
+      if (!fs.statSync(real).isFile()) return null;
+    } catch {
+      return null;
+    }
+    if (real !== rootReal && !real.startsWith(rootReal + path.sep)) return null;
+    return real;
+  };
+  const resolveFile = (candidate) => {
+    const direct = inside(candidate);
+    if (direct) return direct;
+    if (!path.extname(candidate)) {
+      const html = inside(`${candidate}.html`);
+      if (html) return html;
+    }
+    try {
+      if (fs.statSync(candidate).isDirectory()) return inside(path.join(candidate, 'index.html'));
+    } catch { /* not there */ }
+    return null;
+  };
   const server = http.createServer((request, response) => {
-    let pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
+    let pathname;
+    try {
+      pathname = decodeURIComponent(new URL(request.url, 'http://127.0.0.1').pathname);
+    } catch {
+      response.writeHead(400);
+      response.end('bad request');
+      return;
+    }
     // A build made for a project path (GitHub Pages /site-name/) keeps that
     // prefix in every link, so strip it here rather than serving nothing.
     if (prefix && (pathname === prefix || pathname.startsWith(`${prefix}/`))) {
       pathname = pathname.slice(prefix.length) || '/';
     }
     if (pathname.endsWith('/')) pathname += 'index.html';
-    let file = path.join(root, pathname);
-    if (!path.extname(pathname) && fs.existsSync(`${file}.html`)) file = `${file}.html`;
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
-    if (!file.startsWith(root) || !fs.existsSync(file)) {
-      const notFound = path.join(root, '404.html');
-      if (fs.existsSync(notFound)) {
+    const file = resolveFile(path.join(root, pathname));
+    if (!file) {
+      // The fallback page goes through the same resolver: a symlinked
+      // 404.html that points outside the root must not be streamed either.
+      const notFound = inside(path.join(root, '404.html'));
+      if (notFound) {
         response.writeHead(404, { 'content-type': 'text/html' });
         fs.createReadStream(notFound).pipe(response);
         return;
