@@ -386,11 +386,16 @@ async function interactionFindings(page, name, browserPage) {
     // reflow reported as a shift caused by the click.
     let settled = false;
     for (let i = 0, previous = null; i < 15; i += 1) {
-      const height = await browserPage.evaluate(() => {
+      const measurement = await browserPage.evaluate(() => {
         const root = document.querySelector('main') || document.body;
-        return Math.round(root.getBoundingClientRect().height);
+        const animating = document.getAnimations().some((animation) => {
+          const iterations = animation.effect?.getTiming().iterations;
+          return ['running', 'pending'].includes(animation.playState) && iterations !== Infinity;
+        });
+        return { height: Math.round(root.getBoundingClientRect().height), animating };
       }).catch(() => null);
-      if (height !== null && height === previous) { settled = true; break; }
+      const height = measurement?.height ?? null;
+      if (height !== null && height === previous && !measurement.animating) { settled = true; break; }
       previous = height;
       await browserPage.waitForTimeout(100);
     }
@@ -420,12 +425,20 @@ async function interactionFindings(page, name, browserPage) {
       let stableAfter = false;
       for (let i = 0; i < 12; i += 1) {
         await browserPage.waitForTimeout(100);
-        const current = await browserPage.evaluate(() => {
+        const measurement = await browserPage.evaluate(() => {
           const marked = document.querySelector('[data-screen-rules-mark]');
-          return marked ? Math.round(marked.getBoundingClientRect().top + scrollY) : null;
+          const animating = document.getAnimations().some((animation) => {
+            const iterations = animation.effect?.getTiming().iterations;
+            return ['running', 'pending'].includes(animation.playState) && iterations !== Infinity;
+          });
+          return {
+            top: marked ? Math.round(marked.getBoundingClientRect().top + scrollY) : null,
+            animating,
+          };
         });
+        const current = measurement.top;
         after = current;
-        if (current === previous) { stableAfter = true; break; }
+        if (current === previous && !measurement.animating) { stableAfter = true; break; }
         previous = current;
       }
       if (!stableAfter) {
