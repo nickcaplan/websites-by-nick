@@ -30,6 +30,10 @@
   X-Robots-Tag: noindex, nofollow
 /elmbridge-community-link/*
   X-Robots-Tag: noindex, nofollow
+/home-from-home/*
+  X-Robots-Tag: noindex, nofollow
+/woking-community-furniture/*
+  X-Robots-Tag: noindex, nofollow
 /chess-clock/*
   X-Robots-Tag: noindex, nofollow
 # Provider hostnames are staging surfaces, not another indexed copy of the site.
