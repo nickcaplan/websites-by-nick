@@ -397,9 +397,14 @@ function findingsFor(page, name) {
       if (page.allow.some((a) => normalise(b.text).includes(normalise(a)))) continue;
       add(`copy says "${b.text.slice(0, 60)}"`, { elements: [b.path] });
     }
+    // "test" used as an ordinary verb - "we test them and refurbish them" - is
+    // prose, not placeholder wording. A bare "test", or a label like "test mode",
+    // "test data" or "test page", is still a finding.
+    const testAsVerb = /\b(?:to\s+)?test\s+(?:them|it|these|those|your|the|each|all|our|any)\b/i;
     for (const b of contentBlocks) {
       if (!/\btest\b/i.test(b.text)) continue;
       if (/test account|latest|contest/i.test(b.text)) continue;
+      if (testAsVerb.test(b.text)) continue;
       if (page.allow.some((a) => normalise(b.text).includes(normalise(a)))) continue;
       add(`copy says "${b.text.slice(0, 60)}"`, { elements: [b.path] });
     }

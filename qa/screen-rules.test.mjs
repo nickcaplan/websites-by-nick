@@ -341,7 +341,18 @@ const PHONE_FRAMED = `<!doctype html>
   <section class="card"><div class="phone"><img id="framed-stretched" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27390%27%20height%3D%27844%27%3E%3Crect%20width%3D%27390%27%20height%3D%27844%27%20fill%3D%27%230b3920%27%2F%3E%3C%2Fsvg%3E" alt="A framed phone squashed inside its frame" width="390" height="844"></div></section>
 </main></body></html>`;
 
-const pages = { '/phone-framed': PHONE_FRAMED, '/faults': FAULTS, '/clean': CLEAN, '/vanishing': VANISHING, '/restless': RESTLESS, '/drifting': DRIFTING, '/faq-shift': FAQ_SHIFT, '/slow-transition-shift': SLOW_TRANSITION_SHIFT, '/phone-thresholds': PHONE_THRESHOLDS, '/desktop-thresholds': DESKTOP_THRESHOLDS };
+const TEST_WORDING = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen rules fixture: the word test</title>
+<style>body { margin: 0; font-family: system-ui, sans-serif; } main { width: 640px; }</style></head>
+<body><main>
+  <h1>Donations</h1>
+  <p id="verb">We collect furniture and electricals that the town no longer needs, test them and refurbish them where needed, then pass them on.</p>
+  <p id="label">Test mode is on for this page.</p>
+  <p id="bare">This is a test.</p>
+</main></body></html>`;
+
+const pages = { '/test-wording': TEST_WORDING, '/phone-framed': PHONE_FRAMED, '/faults': FAULTS, '/clean': CLEAN, '/vanishing': VANISHING, '/restless': RESTLESS, '/drifting': DRIFTING, '/faq-shift': FAQ_SHIFT, '/slow-transition-shift': SLOW_TRANSITION_SHIFT, '/phone-thresholds': PHONE_THRESHOLDS, '/desktop-thresholds': DESKTOP_THRESHOLDS };
 let server;
 let base;
 
@@ -429,6 +440,14 @@ test('a click that removes the marked content is a failed measurement, not a pas
   assert.equal(findings.length, 1, `expected one finding, got ${JSON.stringify(findings.map((f) => f.message))}`);
   assert.match(findings[0].message, /could not be measured/);
   assert.equal(findings[0].severity, 'error');
+});
+
+test('the verb "test" is prose, while placeholder test wording is still a finding', async () => {
+  const { findings } = await audit({ ...options('/test-wording'), widths: [390], checks: ['demo-wording'] });
+  const flagged = findings.map((f) => f.elements.join(' '));
+  assert.ok(!flagged.some((f) => /verb/.test(f)), 'an ordinary verb must not be flagged');
+  assert.ok(flagged.some((f) => /label/.test(f)), '"test mode" must be flagged');
+  assert.ok(flagged.some((f) => /bare/.test(f)), 'a bare "test" must be flagged');
 });
 
 test('a phone framed by a border is judged on the screen inside it', async () => {
