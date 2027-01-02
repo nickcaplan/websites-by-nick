@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="The quiz, the party page, the chess clock, and everything else I build for the fun of it." />
+    <title>Things I build | Websites by Nick</title>
+    <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <link rel="stylesheet" href="/homepage-concepts/motion.css" />
+    <link rel="stylesheet" href="/homepage-concepts/pages.css" />
+    <link rel="stylesheet" href="/homepage-concepts/restyled.css" />
+    <link rel="canonical" href="https://websitesbynick.co.uk/things-i-build/" />
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#1b2521" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://websitesbynick.co.uk/things-i-build/" />
+    <meta property="og:title" content="Things I build | Websites by Nick" />
+    <meta property="og:description" content="The quiz, the party page, the chess clock, and everything else I build." />
+    <meta property="og:image" content="https://websitesbynick.co.uk/assets/images/social-homepage-portrait.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Things I build | Websites by Nick" />
+    <meta name="twitter:description" content="The quiz, the party page, the chess clock, and everything else I build." />
+    <meta name="twitter:image" content="https://websitesbynick.co.uk/assets/images/social-homepage-portrait.png" />
+  
+    <style>
+      /* The see-all page: the same cards as the strand, room to grow. */
+      .things-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+      .things-filters a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; }
+      .things-filters a[aria-current="page"] { background: var(--surface-strong); border-color: var(--line); font-weight: 600; }
+      .things-grid-all { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 32px; }
+      @media (max-width: 1100px) { .things-grid-all { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (max-width: 760px) { .things-grid-all { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 380px) { .things-grid-all { grid-template-columns: 1fr; } }
+    </style>
+</head><a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="wordmark" href="/"
+        >Nick <span>Caplan</span></a
+      >
+      <nav aria-label="Main">
+        <a href="/">Home</a><a href="/about/" aria-current="page">About</a
+        ><a href="/pricing/">Pricing</a><a href="/charity/">Charity</a><a href="/contact/">Contact</a
+        >
+      </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☀</span></button>
+    </header>
+        <main id="main" class="pg">
+      <h1 class="pg-enter">Things I <em>build.</em></h1>
+      <p class="lede pg-enter">
+        The quiz I wrote for New Year's Eve, the page the party ran on, the chess clock I made for
+        practice games, and whatever comes next. Built for people I know, and because I wanted to
+        see them work.
+      </p>
+      <div class="things-filters" role="group" aria-label="Filter by kind">
+        <a href="/things-i-build/" aria-current="page" data-kind="all">Everything</a>
+        <a href="/things-i-build/?kind=web" data-kind="web">Websites</a>
+        <a href="/things-i-build/?kind=tool" data-kind="tool">Tools</a>
+      </div>
+      <ul class="things-grid things-grid-all">
+        <li data-kind="web">
+          <a class="thing" href="https://nye-2026-quiz.websitesbynick.co.uk/" target="_blank" rel="noreferrer">
+            <span class="thing-shot"><img src="/assets/images/work/things-quiz.webp" width="1000" height="750" alt="The New Year's Eve quiz: round one with its five questions" loading="lazy" decoding="async" /></span>
+            <span class="thing-meta"><span class="thing-kind">QUIZ &middot; 40 QUESTIONS</span><span class="thing-name">The NYE quiz</span></span>
+          </a>
+        </li>
+        <li data-kind="web">
+          <a class="thing" href="https://nye-2026.websitesbynick.co.uk/" target="_blank" rel="noreferrer">
+            <span class="thing-shot"><img src="/assets/images/work/things-party.webp" width="1000" height="750" alt="The New Year's Eve party page: the timeline and the dinner lists" loading="lazy" decoding="async" /></span>
+            <span class="thing-meta"><span class="thing-kind">PARTY PAGE &middot; ONE SCREEN</span><span class="thing-name">New Year's Eve</span></span>
+          </a>
+        </li>
+        <li data-kind="tool">
+          <a class="thing" href="/chess-clock/" target="_blank" rel="noreferrer">
+            <span class="thing-shot"><img src="/assets/images/work/things-chess-clock.webp" width="1000" height="750" alt="The chess clock: the Play button and the time options" loading="lazy" decoding="async" /></span>
+            <span class="thing-meta"><span class="thing-kind">CHESS CLOCK &middot; TWO TIMERS</span><span class="thing-name">Chess clock</span></span>
+          </a>
+        </li>
+      </ul>
+      <p class="lede pg-enter">More goes up here as I build it. <a href="/contact/">Tell me what you're thinking of</a> and I'll tell you how I'd build it.</p>
+    </main>
+    <footer>
+      <h2>Let's make something you're <em>proud of.</em></h2>
+      <a class="footer-cta" href="/contact/">Say <span class="link-icon-word">hello<span class="link-action-icon" aria-hidden="true">→</span></span></a>
+      <div class="footer-bottom">
+        <a class="wordmark" href="/">Nick Caplan</a>
+        <p>© Websites by Nick</p>
+        <a href="/privacy/"><span class="link-icon-word">Privacy<span class="link-action-icon" aria-hidden="true">→</span></span></a>
+      </div>
+    </footer>
+
+    <script>
+      // Filter by kind. Without JavaScript every card shows and the chips are
+      // plain links, so nothing is hidden from a reader or a crawler.
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var kind = params.get('kind');
+        if (!kind) return;
+        var chips = document.querySelectorAll('.things-filters a');
+        Array.prototype.forEach.call(chips, function (chip) {
+          chip.removeAttribute('aria-current');
+          if (chip.getAttribute('data-kind') === kind) chip.setAttribute('aria-current', 'page');
+        });
+        var shown = 0;
+        Array.prototype.forEach.call(document.querySelectorAll('.things-grid-all li'), function (item) {
+          var match = item.getAttribute('data-kind') === kind;
+          item.hidden = !match;
+          if (match) shown += 1;
+        });
+        if (!shown) Array.prototype.forEach.call(document.querySelectorAll('.things-grid-all li'), function (item) { item.hidden = false; });
+      })();
+    </script>
+    <script src="/homepage-concepts/pages.js"></script>
+  <script src="/assets/js/analytics.js" defer data-measurement-id="G-J3J3NS19ZS" data-privacy-url="/privacy/"></script></body>
+</html>
