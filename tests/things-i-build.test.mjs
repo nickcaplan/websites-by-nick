@@ -15,10 +15,21 @@ const LINKS = [
   '/chess-clock/'
 ];
 
-test('strand: sits inside the work section, after the client projects', () => {
-  const work = home.slice(home.indexOf('<section id="work"'), home.indexOf('<div class="work-contact">'));
-  assert.match(work, /class="things"/);
-  assert.ok(work.indexOf('project-portal') < work.indexOf('class="things"'), 'the strand comes after the client cards');
+test('strand: comes after the client projects and outside the sticky work section', () => {
+  const workStart = home.indexOf('<section id="work"');
+  const workEnd = home.indexOf('</section>', workStart);
+  const band = home.indexOf('<div class="things-band">');
+  const contact = home.indexOf('<div class="work-contact">');
+  assert.ok(home.indexOf('project-portal') < band, 'the strand comes after the client cards');
+  assert.ok(band > workEnd, 'the strand sits outside the work section, so the sticky cards cannot paint over it');
+  assert.ok(band < contact, 'the strand comes before the closing call to action');
+  // The sticky stack is the reason it moved: every project card is sticky at 901px and up.
+  assert.match(readFileSync(resolve(root, 'homepage-concepts/motion.css'), 'utf8'), /body\.scrub-stacked \.project \{\s*position: sticky/);
+});
+
+test('strand: the chess clock opens in the same tab', () => {
+  assert.match(home, /<a class="thing" href="\/chess-clock\/">/);
+  assert.match(all, /<a class="thing" href="\/chess-clock\/">/);
 });
 
 test('strand: three builds, each linked, with a kind and a name', () => {
