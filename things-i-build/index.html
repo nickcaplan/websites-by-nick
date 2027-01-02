@@ -29,11 +29,13 @@
   
     <style>
       /* The see-all page: the same cards as the strand, room to grow. */
-      .things-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
-      .things-filters a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; }
+      .things-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; margin-bottom: 26px; }
+      .things-top h1 { margin-bottom: 0; }
+      .things-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+      .things-filters a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; }
       .things-filters a[aria-current="page"] { background: var(--surface-strong); border-color: var(--line); font-weight: 600; }
-      .things-grid-all { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 32px; }
-      @media (max-width: 1100px) { .things-grid-all { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .things-filters a:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+      .things-grid-all { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 32px; }
       @media (max-width: 760px) { .things-grid-all { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 380px) { .things-grid-all { grid-template-columns: 1fr; } }
     </style>
@@ -43,29 +45,31 @@
         >Nick <span>Caplan</span></a
       >
       <nav aria-label="Main">
-        <a href="/">Home</a><a href="/about/" aria-current="page">About</a
+        <a href="/">Home</a><a href="/about/">About</a
         ><a href="/pricing/">Pricing</a><a href="/charity/">Charity</a><a href="/contact/">Contact</a
         >
       </nav>
       <button type="button" class="theme-toggle" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☀</span></button>
     </header>
         <main id="main" class="pg">
-      <h1 class="pg-enter">Things I <em>build.</em></h1>
+      <div class="things-top">
+        <h1 class="pg-enter">Things I <em>build.</em></h1>
+        <div class="things-filters" role="group" aria-label="Filter by kind">
+          <a href="/things-i-build/" aria-current="page" data-kind="all">Everything</a>
+          <a href="/things-i-build/?kind=web" data-kind="web">Websites</a>
+          <a href="/things-i-build/?kind=tool" data-kind="tool">Tools</a>
+        </div>
+      </div>
       <p class="lede pg-enter">
-        The quiz I wrote for New Year's Eve, the page the party ran on, the chess clock I made for
+        The quiz I wrote for New Year, the page the party ran on, the chess clock I made for
         practice games, and whatever comes next. Built for people I know, and because I wanted to
         see them work.
       </p>
-      <div class="things-filters" role="group" aria-label="Filter by kind">
-        <a href="/things-i-build/" aria-current="page" data-kind="all">Everything</a>
-        <a href="/things-i-build/?kind=web" data-kind="web">Websites</a>
-        <a href="/things-i-build/?kind=tool" data-kind="tool">Tools</a>
-      </div>
       <ul class="things-grid things-grid-all">
         <li data-kind="web">
           <a class="thing" href="https://nye-2026-quiz.websitesbynick.co.uk/" target="_blank" rel="noreferrer">
-            <span class="thing-shot"><img src="/assets/images/work/things-quiz.webp" width="1000" height="750" alt="The New Year's Eve quiz: round one with its five questions" loading="lazy" decoding="async" /></span>
-            <span class="thing-meta"><span class="thing-kind">QUIZ &middot; 40 QUESTIONS</span><span class="thing-name">The NYE quiz</span></span>
+            <span class="thing-shot"><img src="/assets/images/work/things-quiz.webp" width="1000" height="750" alt="The New Year quiz: round one with its five questions" loading="lazy" decoding="async" /></span>
+            <span class="thing-meta"><span class="thing-kind">QUIZ &middot; 40 QUESTIONS</span><span class="thing-name">The New Year quiz</span></span>
           </a>
         </li>
         <li data-kind="web">
@@ -75,13 +79,13 @@
           </a>
         </li>
         <li data-kind="tool">
-          <a class="thing" href="/chess-clock/" target="_blank" rel="noreferrer">
+          <a class="thing" href="/chess-clock/">
             <span class="thing-shot"><img src="/assets/images/work/things-chess-clock.webp" width="1000" height="750" alt="The chess clock: the Play button and the time options" loading="lazy" decoding="async" /></span>
-            <span class="thing-meta"><span class="thing-kind">CHESS CLOCK &middot; TWO TIMERS</span><span class="thing-name">Chess clock</span></span>
+            <span class="thing-meta"><span class="thing-kind">CHESS CLOCK</span><span class="thing-name">Chess clock</span></span>
           </a>
         </li>
       </ul>
-      <p class="lede pg-enter">More goes up here as I build it. <a href="/contact/">Tell me what you're thinking of</a> and I'll tell you how I'd build it.</p>
+      <p class="lede pg-enter">More goes up here as I build it. <a href="/contact/"><span class="link-icon-word">Tell me what you're thinking of<span class="link-action-icon" aria-hidden="true">&rarr;</span></span></a> and I'll tell you how I'd build it.</p>
     </main>
     <footer>
       <h2>Let's make something you're <em>proud of.</em></h2>
