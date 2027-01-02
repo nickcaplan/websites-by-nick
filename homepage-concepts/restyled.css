@@ -185,7 +185,9 @@ body:not(.dark) #hero-title .pf-frame { fill: #e5e3d8; }
    client work at a smaller size, so they read as work of a different kind, not
    a different quality. The picture frame is theme-independent, like
    .project-image, so three dark screens sit calmly on a dark card too. */
-.things-band { max-width: 1180px; margin: 0 auto; padding: 0 4%; }
+/* The same container as the work section and the CTA, border box included, so
+   the band's rule and cards line up with the client cards above at every width. */
+.things-band { max-width: 1180px; margin: 0 auto; padding: 0 4%; box-sizing: border-box; }
 @media (max-width: 600px) { .things-band { padding: 0 20px; } }
 .things { margin: 4px 0 clamp(44px, 11vh, 96px); }
 .things-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; border-top: 1px solid var(--line); padding: 22px 0 20px; }
