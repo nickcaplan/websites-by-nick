@@ -1,3 +1,13 @@
+## 2 January 2027: A "Things I build" strand inside the work section
+## 2 January 2027: A "Things I build" strand after the work section
+Nick asked for his own builds, the New Year quiz, the New Year's Eve party page and the chess clock, to sit on the homepage as examples of what he builds: part of the pitch rather than a corner of their own, distinguished only by kind and with no "own work" labelling. They appear as a band after the four client projects, as three compact cards on the same 4:3 crop with a kind label and a name. The client cards keep their size and their place at the top, so the strand reads as work of a different kind, not of a different quality.
+
+The band sits just after the work section closes, not inside it. The client projects are sticky on wide screens (`.scrub-stacked .project`), so anything placed inside the section slides under the last project card as the page scrolls; outside it, the band scrolls normally and the cards stay uncovered at every width. `tests/things-i-build.test.mjs` holds that position.
+
+The band ends with "See everything I build", which opens `/things-i-build/`: a page that lists every build and can grow to twenty or fifty without lengthening the homepage. Its kind chips filter the grid with JavaScript, and without JavaScript every card shows.
+
+The chess clock was kept unlisted when it was built in November, at Nick's request. It is now linked from these two places only: it stays out of the main nav, the sitemap and robots.txt, and the page itself still carries `noindex, nofollow`, so being shown as one of his builds does not make it indexable. `tests/chess-clock.test.mjs` asserts exactly that, and `tests/things-i-build.test.mjs` covers the strand and the see-all page.
+
 # Decisions
 
 ## 29 December 2026: Preview builds never ask for analytics consent

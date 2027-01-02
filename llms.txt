@@ -13,6 +13,7 @@ This file lists the public pages of https://websitesbynick.co.uk for language mo
 - [Experience](https://websitesbynick.co.uk/experience/): Nick's career history and the engineering experience behind the work.
 - [Contact](https://websitesbynick.co.uk/contact/): an enquiry form to start a project.
 - [Privacy & cookies](https://websitesbynick.co.uk/privacy/): how the site uses information and optional analytics cookies.
+- [Things I build](https://websitesbynick.co.uk/things-i-build/): the quiz, the party page, the chess clock and the other things Nick builds for himself.
 
 ## Notes
 

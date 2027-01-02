@@ -31,14 +31,33 @@ test('chess-clock: favicons resolve to existing assets', () => {
   }
 });
 
-test('chess-clock: not linked from public pages, nav or sitemap', () => {
-  const pages = ['index.html', 'about/index.html', 'pricing/index.html', 'charity/index.html', 'contact/index.html', 'privacy/index.html', 'prospects/index.html'];
-  for (const page of pages) {
+// Nick asked for the clock to stay unlisted when it was built in November. On
+// 2 January 2027 he approved the "Things I build" strand, which shows the clock
+// as one of his own builds, so it is linked from exactly two places now: the
+// strand on the homepage and the see-all page. It stays out of the main nav, out
+// of the sitemap and out of robots.txt, and the page itself is still noindex, so
+// the change is a link from his own work section, not an indexed page.
+test('chess-clock: linked only from the Things I build strand', () => {
+  for (const page of ['index.html', 'things-i-build/index.html']) {
+    const source = readFileSync(resolve(root, page), 'utf8');
+    assert.match(source, /\/chess-clock\//, page);
+  }
+  const others = ['about/index.html', 'pricing/index.html', 'charity/index.html', 'contact/index.html', 'privacy/index.html', 'prospects/index.html', 'experience/index.html'];
+  for (const page of others) {
     const source = readFileSync(resolve(root, page), 'utf8');
     assert.doesNotMatch(source, /chess-clock/, page);
   }
   assert.doesNotMatch(readFileSync(resolve(root, 'sitemap.xml'), 'utf8'), /chess-clock/);
   assert.doesNotMatch(readFileSync(resolve(root, 'robots.txt'), 'utf8'), /chess-clock/);
+});
+
+test('chess-clock: still noindex, and not a nav destination', () => {
+  assert.match(html, /<meta\s+name="robots"\s+content="noindex, nofollow"/);
+  for (const page of ['index.html', 'things-i-build/index.html']) {
+    const source = readFileSync(resolve(root, page), 'utf8');
+    const nav = source.slice(source.indexOf('<nav'), source.indexOf('</nav>'));
+    assert.doesNotMatch(nav, /chess-clock/, page);
+  }
 });
 
 test('chess-clock: inline scripts parse', () => {
